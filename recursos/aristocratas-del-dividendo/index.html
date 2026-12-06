@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía paso a paso: aristócratas del dividendo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oro: #F5B700; --verde: #22C55E; --rojo: #FF6B6B;
+    --fondo: #14101f; --tarjeta: #1f1830; --borde: #33284a; --texto: #f4f1fa; --suave: #b9b0cc;
+    --campo: #2a2140;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --fondo: #f6f3fb; --tarjeta: #ffffff; --borde: #e2dbef; --texto: #1d1530; --suave: #5d5472;
+      --campo: #f3eff9; --rojo: #C62828; --verde: #15803d; --oro: #b58600; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.55 "Nunito Sans", system-ui, sans-serif; }
+  header { background: linear-gradient(160deg, #241450, #4b1d6e 55%, #c2410c); color: #fff; padding: 26px 18px 34px; text-align: center; }
+  header h1 { font: 800 1.5rem/1.2 Montserrat, sans-serif; margin: 0 0 8px; }
+  header p { margin: 0 auto; max-width: 30rem; opacity: .92; }
+  .fecha { display: inline-block; margin-top: 12px; background: rgba(255,255,255,.16); border-radius: 999px; padding: 4px 12px; font-size: .85rem; font-weight: 700; }
+  main { max-width: 36rem; margin: -18px auto 0; padding: 0 14px 30px; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+  h2 { font: 800 1.1rem/1.3 Montserrat, sans-serif; margin: 0 0 10px; }
+  h3 { font: 800 .95rem/1.3 Montserrat, sans-serif; margin: 14px 0 6px; }
+  .num { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--oro); color: #1d1530; font-size: .8rem; margin-right: 6px; vertical-align: 2px; }
+  p { margin: 6px 0; }
+  ul, ol { padding-left: 1.25rem; margin: 6px 0; } li { margin: 5px 0; }
+  .nota { font-size: .85rem; color: var(--suave); }
+  .oro { color: var(--oro); } .verde { color: var(--verde); } .rojo { color: var(--rojo); }
+  a { color: var(--oro); }
+  /* Índice */
+  nav.indice { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+  nav.indice a { flex: none; text-decoration: none; color: var(--texto); background: var(--campo); border: 1px solid var(--borde); border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 700; }
+  /* Chuleta */
+  .chuleta { border: 2px solid var(--oro); }
+  .chuleta .titulo { font: 800 1.2rem/1.2 Montserrat, sans-serif; margin: 0 0 10px; }
+  .reqs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .req { background: var(--campo); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: .82rem; line-height: 1.25; }
+  .req b { display: block; white-space: nowrap; font: 800 1.05rem Montserrat, sans-serif; color: var(--oro); margin-bottom: 2px; }
+  .dato { background: var(--campo); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+  .dato b { font-family: Montserrat, sans-serif; color: var(--verde); }
+  .pasos { counter-reset: p; list-style: none; padding: 0; }
+  .pasos li { counter-increment: p; display: flex; gap: 8px; align-items: flex-start; }
+  .pasos li::before { content: counter(p); flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--verde); color: #fff; font: 800 .75rem/1.4rem Montserrat, sans-serif; text-align: center; margin-top: 2px; }
+  /* Comparación */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .caja { border-radius: 14px; padding: 12px; background: var(--campo); }
+  .caja b { font: 800 1.05rem Montserrat, sans-serif; display: block; }
+  .caja small { color: var(--suave); }
+  /* Tabla */
+  .tabla { overflow-x: auto; margin: 8px -6px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .8rem; }
+  th, td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  th { font: 800 .75rem Montserrat, sans-serif; color: var(--suave); }
+  td.anos { font-weight: 700; color: var(--oro); }
+  .sector { display: block; font-size: .75rem; color: var(--suave); }
+  /* Calculadora */
+  label { display: block; font-weight: 700; margin: 12px 0 4px; }
+  .ayuda { font-size: .82rem; color: var(--suave); margin: 2px 0 0; }
+  input { width: 100%; padding: 12px; font: inherit; color: var(--texto); background: var(--campo); border: 1px solid var(--borde); border-radius: 12px; }
+  input:focus { outline: 2px solid var(--oro); }
+  .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+  .botones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  button { font: 800 .9rem Montserrat, sans-serif; border: 0; border-radius: 999px; padding: 11px 16px; cursor: pointer; }
+  .principal { background: var(--oro); color: #1d1530; }
+  .secundario { background: transparent; color: var(--texto); border: 1px solid var(--borde); }
+  .grande { font: 800 2.1rem/1.1 Montserrat, sans-serif; color: var(--oro); margin: 4px 0; }
+  .resultado { margin-top: 16px; }
+  .barras { display: grid; gap: 6px; margin-top: 10px; }
+  .barras div { display: grid; grid-template-columns: 3.4rem 1fr 5.6rem; gap: 8px; align-items: center; font-size: .82rem; }
+  .barras i { display: block; height: 12px; border-radius: 999px; background: var(--verde); min-width: 3px; transition: width .4s; }
+  .barras span:last-child { text-align: right; font-weight: 700; }
+  .aviso { border-left: 4px solid var(--rojo); padding: 8px 12px; background: var(--campo); border-radius: 0 12px 12px 0; font-size: .88rem; margin-top: 12px; }
+  .proximo { text-align: center; background: linear-gradient(160deg, #241450, #4b1d6e); color: #fff; border: 0; }
+  .proximo .grande { color: #F5B700; font-size: 1.3rem; }
+  footer { font-size: .82rem; color: var(--suave); text-align: center; padding: 0 18px 34px; max-width: 36rem; margin: 0 auto; }
+  footer .marca { font: 800 1rem Montserrat, sans-serif; color: var(--texto); letter-spacing: .12em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Guía paso a paso: aristócratas del dividendo</h1>
+  <p>Qué son, qué empresas lo son, cuánto podrías cobrar y cómo se accede a ellas, explicado fácil.</p>
+  <span class="fecha">Datos actualizados a 5 de diciembre de 2026</span>
+</header>
+
+<main>
+  <nav class="indice" aria-label="Índice">
+    <a href="#chuleta">Chuleta</a><a href="#que-son">Qué son</a><a href="#tabla">Tabla</a><a href="#calculadora">Calculadora</a>
+    <a href="#acceso">Cómo acceder</a><a href="#impuestos">Impuestos</a><a href="#riesgos">Riesgos</a><a href="#guardala">Guárdala</a>
+  </nav>
+
+  <!-- 1. Chuleta -->
+  <section class="tarjeta chuleta" id="chuleta">
+    <p class="titulo">📌 La chuleta (haz captura)</p>
+    <p><b>Aristócrata del dividendo</b> = empresa del S&amp;P 500 que lleva <b class="oro">25 años o más seguidos subiendo</b> su dividendo.</p>
+    <div class="reqs">
+      <div class="req"><b>S&amp;P 500</b>está en el índice de las 500 grandes de EE. UU.</div>
+      <div class="req"><b>25+</b>años seguidos subiendo el dividendo</div>
+      <div class="req"><b>Tamaño</b>grande y con muchas compraventas cada día</div>
+    </div>
+    <div class="dato">🥤 Berkshire (la empresa de Buffett) pagó <b>1.299 M$</b> por sus acciones de Coca-Cola entre 1988 y 1994. Hoy cobra <b>≈848 M$ al año</b> solo en dividendos: un <b>65 %</b> de lo que pagó, cada año.</div>
+    <ol class="pasos">
+      <li>Entiende qué compras y sus riesgos (esta guía).</li>
+      <li>Elige la vía: acciones sueltas o un fondo cotizado (ETF) UCITS de aristócratas.</li>
+      <li>Comprueba que tu bróker está registrado en la CNMV (o el supervisor de tu país).</li>
+      <li>Si compras acciones de EE. UU., firma el W-8BEN (retención del 15 %).</li>
+      <li>Aporta poco y a menudo, reparte entre muchas empresas y piensa en años.</li>
+    </ol>
+    <p class="nota">Educativo. No es una recomendación de inversión.</p>
+  </section>
+
+  <!-- 2. Qué son -->
+  <section class="tarjeta" id="que-son">
+    <h2><span class="num">2</span>Qué son y qué requisitos piden</h2>
+    <p>Son las empresas del índice <b>S&amp;P 500</b> que han subido su dividendo (lo que reparten a sus accionistas) <b>cada año durante al menos 25 años seguidos</b>. No basta con pagarlo: tiene que subir.</p>
+    <p>El índice lo calcula S&amp;P Dow Jones Indices. Además de los 25 años, pide un tamaño mínimo y que la acción se compre y venda mucho. Se revisa una vez al año (en enero). En la revisión de enero de 2026 no hubo cambios: <b>69 empresas</b>.</p>
+    <div class="dos" style="margin-top:12px">
+      <div class="caja"><small>Aristócratas</small><b class="oro">👑 25+ años</b><small>subiendo el dividendo y en el S&amp;P 500</small></div>
+      <div class="caja"><small>Reyes del dividendo</small><b class="verde">🏰 50+ años</b><small>subiéndolo, sin exigir estar en el S&amp;P 500</small></div>
+    </div>
+    <p class="nota" style="margin-top:10px">Ejemplos: Coca-Cola (64 años) y Procter &amp; Gamble (70) son las dos cosas. McDonald's entró en el club de los reyes en 2026, al cumplir 50.</p>
+  </section>
+
+  <!-- 3. Tabla -->
+  <section class="tarjeta" id="tabla">
+    <h2><span class="num">3</span>10 aristócratas, con sus números</h2>
+    <p class="nota">Años = años seguidos subiendo el dividendo. Trim. y Año = dividendo en dólares por acción, por trimestre y al año. Rent. = rentabilidad aproximada. Están para entender cómo funciona, no para elegir: no es una lista de compra.</p>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Empresa</th><th>Años</th><th>Trim.</th><th>Año</th><th>Rent.≈</th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+    <p class="nota" style="margin-top:10px"><b>Fuentes:</b> dividendos y años seguidos, de las notas de prensa de cada empresa (2026). Precios para la rentabilidad: cierre aproximado del 4–5 de diciembre de 2026 (Target, 28-11-2026). <b>Rentabilidad = dividendo anual ÷ precio</b>: cambia cada día con el precio. Antes de usar un dato, compruébalo en la web de relación con inversores de la empresa.</p>
+  </section>
+
+  <!-- 4. Calculadora -->
+  <section class="tarjeta" id="calculadora">
+    <h2><span class="num">4</span>Calculadora: ¿cuánto cobrarías tú?</h2>
+    <p class="nota">Compras cada mes, cobras cada 3 meses y reinviertes lo cobrado. El dividendo sube una vez al año y el precio de la acción sube al mismo ritmo.</p>
+    <div class="fila">
+      <div><label for="aporte">Aportas al mes (€)</label><input id="aporte" type="number" inputmode="decimal" min="0" step="10"></div>
+      <div><label for="anos">Años</label><input id="anos" type="number" inputmode="numeric" min="1" max="50" step="1"></div>
+    </div>
+    <div class="fila">
+      <div><label for="rent">Rentabilidad al comprar (%)</label><input id="rent" type="number" inputmode="decimal" min="0" max="20" step="0.1"></div>
+      <div><label for="crec">Subida del dividendo al año (%)</label><input id="crec" type="number" inputmode="decimal" min="-20" max="20" step="0.5"></div>
+    </div>
+    <p class="ayuda">Rentabilidad: dividendo anual ÷ precio (mira la tabla). Subida: cuánto aumenta el dividendo cada año; puede ser 0 o negativa.</p>
+    <div class="botones">
+      <button class="principal" id="ejemplo">Ejemplo del vídeo</button>
+      <button class="secundario" id="limpiar">Borrar</button>
+    </div>
+    <div class="resultado" id="resultado">
+      <p class="nota" id="res-titulo"></p>
+      <div class="dos">
+        <div class="caja"><small>Cobro del último trimestre</small><b class="oro" id="res-trim"></b></div>
+        <div class="caja"><small>Cobrado en ese año</small><b class="oro" id="res-ano"></b></div>
+      </div>
+      <div class="dos" style="margin-top:10px">
+        <div class="caja"><small>Has aportado</small><b id="res-aportado"></b></div>
+        <div class="caja"><small>Valor estimado</small><b class="verde" id="res-valor"></b></div>
+      </div>
+      <h3>Cobro de cada año</h3>
+      <div class="barras" id="barras"></div>
+      <div class="aviso">Ejemplo ilustrativo. Sin impuestos, comisiones ni cambio euro-dólar. La acción puede bajar y el dividendo puede recortarse: la rentabilidad no está garantizada y puede ser negativa.</div>
+    </div>
+  </section>
+
+  <!-- 5. Acceso -->
+  <section class="tarjeta" id="acceso">
+    <h2><span class="num">5</span>Cómo se accede (sin marcas)</h2>
+    <h3>Dos vías</h3>
+    <div class="dos">
+      <div class="caja"><b>🏢 Acciones sueltas</b><small>Compras empresas concretas a través de un bróker (intermediario autorizado).</small></div>
+      <div class="caja"><b>🧺 ETF UCITS</b><small>Un fondo que cotiza en bolsa y replica un índice de aristócratas. Compras muchas de una vez.</small></div>
+    </div>
+    <h3>Diferencias clave</h3>
+    <ul>
+      <li><b>Diversificación:</b> con pocas acciones sueltas dependes mucho de cada una; un ETF reparte entre decenas.</li>
+      <li><b>Comisiones:</b> en acciones sueltas pagas por cada compra (y a veces custodia o cambio de divisa); en un ETF pagas además un gasto anual (TER) que se descuenta solo.</li>
+      <li><b>Distribución o acumulación:</b> un ETF «de distribución» te ingresa los dividendos; uno «de acumulación» los reinvierte dentro del fondo y no ves el cobro.</li>
+      <li><b>Control:</b> con acciones eliges tú y cobras cada dividendo; con un ETF no eliges empresas.</li>
+    </ul>
+    <h3>¿Y los ETF de EE. UU.?</h3>
+    <p>Los ETF domiciliados en EE. UU. normalmente <b>no se pueden comprar como pequeño inversor en la UE</b>: la norma europea PRIIPs exige un documento de datos fundamentales (KID) en tu idioma que esos fondos no publican. Por eso en Europa se usan los <b>UCITS</b> (domiciliados casi siempre en Irlanda o Luxemburgo).</p>
+    <h3>Comprueba que el bróker está registrado</h3>
+    <ul>
+      <li><b>España:</b> en <a href="https://www.cnmv.es/portal/consultas/busqueda.aspx" target="_blank" rel="noopener">cnmv.es → Consultas a registros oficiales</a>, busca el nombre exacto de la entidad. Mira también la lista de «advertencias» de la CNMV sobre chiringuitos.</li>
+      <li><b>México:</b> CNBV. <b>Colombia:</b> Superintendencia Financiera (SFC). <b>Argentina:</b> CNV. <b>Chile:</b> CMF. <b>Perú:</b> SMV. Cada uno tiene un buscador de entidades autorizadas en su web.</li>
+      <li>Señales de alarma: te contactan sin pedirlo, prometen rentabilidades fijas altas o te meten prisa.</li>
+    </ul>
+  </section>
+
+  <!-- 6. Impuestos -->
+  <section class="tarjeta" id="impuestos">
+    <h2><span class="num">6</span>Impuestos si vives en España</h2>
+    <ol>
+      <li><b>En EE. UU.:</b> sin papeles, retienen un 30 % de cada dividendo. Con el formulario <b>W-8BEN</b> (lo gestiona el bróker) se aplica el convenio y la retención baja al <b>15 %</b>.</li>
+      <li><b>En España:</b> los dividendos van a la <b>base del ahorro del IRPF</b>: 19 % hasta 6.000 €, 21 % hasta 50.000 €, 23 % hasta 200.000 €, 27 % hasta 300.000 € y 30 % por encima. Si el bróker es español, te retiene un 19 % a cuenta.</li>
+      <li><b>Doble imposición:</b> en la declaración puedes deducir lo pagado en EE. UU. (con el límite del 15 % y de lo que pagarías en España por esa renta), con la <b>deducción por doble imposición internacional</b>.</li>
+    </ol>
+    <div class="dato">Ejemplo: 100 $ de dividendo → EE. UU. retiene 15 $ → en España tocarían 19 $ → deduces los 15 $ y pagas 4 $ más.</div>
+    <p class="nota">Simplificado. Tu caso puede ser distinto: compruébalo con la <a href="https://sede.agenciatributaria.gob.es" target="_blank" rel="noopener">Agencia Tributaria</a> o un asesor fiscal. Si vives en Latinoamérica, las reglas y el convenio cambian según el país.</p>
+  </section>
+
+  <!-- 7. Riesgos -->
+  <section class="tarjeta" id="riesgos">
+    <h2><span class="num">7</span>Lo que puede salir mal</h2>
+    <ul>
+      <li><b class="rojo">El precio puede caer.</b> Una empresa puede subir el dividendo y aun así su acción bajar durante años.</li>
+      <li><b class="rojo">El dividendo se puede recortar.</b> 3M y Walgreens lo recortaron en 2024, tras décadas subiéndolo, y salieron del índice. Nada obliga a una empresa a pagarlo.</li>
+      <li><b class="rojo">Cambio dólar/euro.</b> Cobras en dólares: si el dólar baja frente al euro, cobras menos euros aunque el dividendo suba.</li>
+      <li><b class="rojo">No pongas todo en una empresa.</b> Si esa empresa tropieza, tu cobro y tu dinero caen a la vez. Repartir entre muchas reduce ese golpe.</li>
+    </ul>
+    <p class="nota">Un depósito o cuenta en un banco español está cubierto por el Fondo de Garantía de Depósitos hasta 100.000 € por titular y entidad. Las acciones y los ETF no tienen esa garantía.</p>
+  </section>
+
+  <!-- 8. Guárdala -->
+  <section class="tarjeta" id="guardala">
+    <h2>📲 Guárdala</h2>
+    <ul>
+      <li><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio».</li>
+      <li><b>Android (Chrome):</b> menú ⋮ → «Añadir a pantalla de inicio».</li>
+      <li><b>Ordenador:</b> Ctrl + D (Cmd + D en Mac) para añadirla a marcadores.</li>
+    </ul>
+    <p class="nota">La calculadora recuerda tus números en este dispositivo.</p>
+  </section>
+
+  <!-- 10. Próximamente -->
+  <section class="tarjeta proximo">
+    <p class="grande">Próximamente: cómo saber si un dividendo es seguro</p>
+    <p>Por qué algunos pierden la corona… y las señales para verlo venir.</p>
+  </section>
+</main>
+
+<footer>
+  <p class="marca">VELTRIX</p>
+  <p>Esta guía es educativa. Antes de invertir, consulta con un asesor financiero registrado en la CNMV.</p>
+  <p>Herramienta educativa. Cálculo sin comisiones ni impuestos. La rentabilidad no está garantizada y puede ser negativa. No es una recomendación de inversión.</p>
+  <p>Datos actualizados a 5 de diciembre de 2026. Sin relación con ninguna de las empresas citadas.</p>
+</footer>
+
+<script>
+// --- Tabla (dividendos de las notas de prensa de 2026; precios aprox. 4-5/12/2026) ---
+const EMPRESAS = [
+  ["Procter & Gamble", "Productos del hogar", 70, 1.0885, 175.88],
+  ["Coca-Cola", "Bebidas", 64, 0.53, 95.72],
+  ["Johnson & Johnson", "Salud", 64, 1.34, 268.29],
+  ["Target", "Grandes almacenes", 55, 1.16, 172.41],
+  ["PepsiCo", "Bebidas y aperitivos", 54, 1.48, 138.17],
+  ["Walmart", "Supermercados", 53, 0.2475, 126.76],
+  ["McDonald's", "Restaurantes", 50, 1.93, 284.64],
+  ["Exxon Mobil", "Petróleo y gas", 44, 1.07, 162.30],
+  ["Chevron", "Petróleo y gas", 39, 1.78, 212.31],
+  ["Caterpillar", "Maquinaria", 32, 1.63, 586.44],
+];
+const n2 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const n4 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+const eur = v => n2.format(v) + " €";
+const eur0 = v => new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 }).format(v) + " €";
+document.getElementById("filas").innerHTML = EMPRESAS.map(([nom, sec, anos, trim, precio]) => {
+  const anual = trim * 4;
+  return `<tr><td>${nom}<span class="sector">${sec}</span></td><td class="anos">${anos}</td>` +
+    `<td>${n4.format(trim)} $</td><td>${n2.format(anual)} $</td><td>${n2.format(anual / precio * 100)} %</td></tr>`;
+}).join("");
+
+// --- Calculadora: mismo modelo que guion/calcular_cifras.py ---
+function simular(anos, crec, rent, aporte) {
+  let precio = 1, divTrim = rent * precio / 4, acciones = 0, cobradoAno = 0, ultimo = 0;
+  const mPrecio = Math.pow(1 + crec, 1 / 12), res = [];
+  for (let mes = 1; mes <= anos * 12; mes++) {
+    acciones += aporte / precio;
+    precio *= mPrecio;
+    if (mes % 3 === 0) { const cobro = acciones * divTrim; cobradoAno += cobro; acciones += cobro / precio; ultimo = cobro; }
+    if (mes % 12 === 0) {
+      res.push({ ano: mes / 12, trim: ultimo, total: cobradoAno, aportado: aporte * mes, valor: acciones * precio });
+      cobradoAno = 0; divTrim *= 1 + crec;
+    }
+  }
+  return res;
+}
+
+const campos = ["aporte", "anos", "rent", "crec"].reduce((o, id) => (o[id] = document.getElementById(id), o), {});
+const EJEMPLO = { aporte: 100, anos: 30, rent: 2.5, crec: 5 };
+const CLAVE = "veltrix-aristocratas";
+
+function calcular() {
+  const aporte = Math.max(0, +campos.aporte.value || 0);
+  const anos = Math.min(50, Math.max(1, Math.round(+campos.anos.value || 1)));
+  const rent = (+campos.rent.value || 0) / 100;
+  const crec = (+campos.crec.value || 0) / 100;
+  const r = simular(anos, crec, rent, aporte), f = r[r.length - 1];
+  document.getElementById("res-titulo").textContent = `Con ${eur0(aporte)} al mes, a los ${anos} años:`;
+  document.getElementById("res-trim").textContent = eur(f.trim);
+  document.getElementById("res-ano").textContent = eur(f.total);
+  document.getElementById("res-aportado").textContent = eur0(f.aportado);
+  document.getElementById("res-valor").textContent = eur0(f.valor);
+  const marcas = [...new Set([1, 5, 10, 15, 20, 25, 30, 40, 50].filter(a => a <= anos).concat(anos))];
+  const max = Math.max(...r.map(x => x.total), 0.01);
+  document.getElementById("barras").innerHTML = marcas.map(a => {
+    const x = r[a - 1];
+    return `<div><span>Año ${a}</span><i style="width:${(x.total / max * 100).toFixed(1)}%"></i><span>${eur(x.total)}</span></div>`;
+  }).join("");
+  try { localStorage.setItem(CLAVE, JSON.stringify({ aporte: campos.aporte.value, anos: campos.anos.value, rent: campos.rent.value, crec: campos.crec.value })); } catch (e) {}
+}
+function poner(v) { for (const k in campos) campos[k].value = v[k]; calcular(); }
+
+let guardado = null;
+try { guardado = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) {}
+poner(guardado && guardado.aporte !== undefined ? guardado : EJEMPLO);
+for (const k in campos) campos[k].addEventListener("input", calcular);
+document.getElementById("ejemplo").addEventListener("click", () => poner(EJEMPLO));
+document.getElementById("limpiar").addEventListener("click", () => {
+  try { localStorage.removeItem(CLAVE); } catch (e) {}
+  poner({ aporte: "", anos: 10, rent: "", crec: "" });
+});
+</script>
+</body>
+</html>

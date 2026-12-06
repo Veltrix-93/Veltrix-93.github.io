@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca gratuita VELTRIX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano y generoso; una estantería de herramientas gratis para quien empieza con su dinero.
+   IDEA: la estantería de una biblioteca al atardecer; cada recurso es un libro dorado que puedes abrir.
+   PICTURE: una estantería ilustrada con libros dorados en la cabecera, junto al título.
+   COLOUR and TYPE: violeta noche y atardecer, oro para lo disponible, verde para lo nuevo; Montserrat ExtraBold + Nunito Sans.
+   LAYOUT: cabecera con título y estantería; tarjetas de recursos en rejilla; bloque «Guárdala»; aviso legal. Se apila en móvil. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f1,#140d2b);--ink:light-dark(#1d1533,#f4efff);--soft:light-dark(#5d5478,#b9b0d6);
+--card:light-dark(#ffffff,#1f1640);--line:light-dark(#e6dfef,#33295a);--green:light-dark(#15803d,#22c55e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:linear-gradient(160deg,#241450 0%,#4b1d6e 55%,#c2410c 130%);color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.brand{font:800 14px Montserrat,sans-serif;letter-spacing:.02em;color:#ffd54a;margin:0 0 8px}
+h1{font:800 clamp(32px,5.5vw,50px)/1.05 Montserrat,sans-serif;margin:0 0 12px;text-wrap:balance}
+.lead{margin:0;max-width:52ch;color:#e9defc;font-size:17px}
+.shelf{width:100%;height:auto;display:block}
+h2{font:800 26px/1.15 Montserrat,sans-serif;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.tag{align-self:flex-start;font:700 13px "Nunito Sans",sans-serif;padding:4px 10px;border-radius:999px}
+.tag.new{background:#f5b700;color:#1d1533}.tag.soon{background:var(--line);color:var(--soft)}
+.card h3{font:800 20px/1.2 Montserrat,sans-serif;margin:0}
+.card p{margin:0;color:var(--soft)}
+.card .meta{font-size:13px;color:var(--soft)}
+.btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;background:#f5b700;color:#1d1533;font:800 16px Montserrat,sans-serif;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn.off{background:var(--line);color:var(--soft);pointer-events:none}
+.save{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step b{display:block;font:800 17px Montserrat,sans-serif;margin-bottom:4px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.note{font-size:13px;color:var(--soft);max-width:80ch;margin:0}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.save{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap hgrid">
+<div>
+<p class="brand">VELTRIX</p>
+<h1>Biblioteca gratuita de finanzas</h1>
+<p class="lead">Calculadoras y guías para hacer tus propios números, gratis y sin registrarte. Cada vez que publico un vídeo, aquí aparece una herramienta nueva.</p>
+</div>
+<svg class="shelf" viewBox="0 0 420 260" role="img" aria-label="Estantería con libros dorados">
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98f00"/><stop offset=".45" stop-color="#f5b700"/><stop offset="1" stop-color="#ffd54a"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3a1d"/><stop offset="1" stop-color="#4a1f12"/></linearGradient>
+</defs>
+<ellipse cx="210" cy="240" rx="190" ry="14" fill="#000" opacity=".25"/>
+<rect x="30" y="40" width="360" height="190" rx="10" fill="url(#wood)"/>
+<rect x="44" y="54" width="332" height="74" rx="4" fill="#2a1240"/>
+<rect x="44" y="142" width="332" height="74" rx="4" fill="#2a1240"/>
+<g id="b1"><rect x="0" y="0" width="30" height="66" rx="3" fill="url(#gold)"/><rect x="0" y="12" width="30" height="5" fill="#9a6f00" opacity=".6"/><rect x="0" y="48" width="30" height="5" fill="#9a6f00" opacity=".6"/></g>
+<use href="#b1" x="56" y="62"/><use href="#b1" x="90" y="62"/>
+<g transform="translate(126 62)"><rect width="30" height="66" rx="3" fill="#22c55e"/><rect y="12" width="30" height="5" fill="#15803d"/><rect y="48" width="30" height="5" fill="#15803d"/></g>
+<use href="#b1" x="160" y="62"/>
+<g transform="rotate(-12 222 128)"><use href="#b1" x="200" y="62"/></g>
+<use href="#b1" x="56" y="150"/>
+<g transform="translate(90 150)"><rect width="30" height="66" rx="3" fill="#ef4444" opacity=".9"/><rect y="12" width="30" height="5" fill="#991b1b" opacity=".6"/></g>
+<use href="#b1" x="124" y="150"/><use href="#b1" x="158" y="150"/>
+<rect x="250" y="150" width="110" height="66" rx="6" fill="none" stroke="#ffd54a" stroke-dasharray="6 6" opacity=".7"/>
+<text x="305" y="188" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="15" fill="#ffd54a">+ nuevo</text>
+<circle cx="330" cy="92" r="20" fill="#f5b700"/><text x="330" y="99" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="20" fill="#1d1533">€</text>
+</svg>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+<h2>Herramientas disponibles</h2>
+<p class="sub">Ábrelas desde el móvil o el ordenador. Tus datos no salen de tu dispositivo.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Guarda esta biblioteca</h2>
+<p class="sub">Así la tienes siempre a mano cuando salga una herramienta nueva.</p>
+<div class="save">
+<div class="step"><b>En iPhone</b><p>Abre el enlace en Safari, toca el botón de compartir y elige «Añadir a pantalla de inicio».</p></div>
+<div class="step"><b>En Android</b><p>Abre el enlace en Chrome, toca los tres puntos y elige «Añadir a pantalla de inicio».</p></div>
+<div class="step"><b>En el ordenador</b><p>Pulsa Ctrl + D (o Cmd + D en Mac) para guardarla en favoritos.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<p class="note">Todo el contenido de esta biblioteca es educativo. Las cifras son ejemplos ilustrativos, sin comisiones ni impuestos salvo que se indique. La rentabilidad de las inversiones no está garantizada y puede ser negativa. Nada de lo que aquí aparece es una recomendación de inversión: antes de invertir, consulta con un asesor financiero registrado en la CNMV.</p>
+</div></section>
+</main>
+
+<script>
+{
+// Para añadir un recurso nuevo: añade un objeto al principio de esta lista.
+// s:'new' = Disponible (botón activo); s:'soon' = Próximamente (botón apagado aunque ya tenga enlace).
+// u: ruta relativa a la carpeta del recurso, p. ej. 'recursos/mi-recurso/'.
+const R=[
+{t:'Calculadora: el cajón vs invertir',d:'Elige cuánto ahorras al mes, durante cuántos años y con qué inflación, y mira cuánto tendrías guardándolo en el cajón o invertido.',v:'Vídeo: 100 € al mes en el cajón NO son 24.000 €',u:'recursos/calculadora-cajon-vs-invertir/',s:'new'},
+{t:'Guía: los aristócratas del dividendo',d:'Qué son, qué requisitos cumplen, cuánto pagan cada trimestre y cómo empezar paso a paso, con calculadora incluida.',v:'Vídeo: Los aristócratas del dividendo',u:'recursos/aristocratas-del-dividendo/',s:'new'},
+{t:'Cómo saber si un dividendo es seguro',d:'Las señales que avisan antes de que una empresa recorte lo que paga a sus accionistas.',v:'Próximamente',u:'',s:'soon'}
+];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('cards').innerHTML=R.map(r=>`<article class="card">
+<span class="tag ${r.s==='new'?'new':'soon'}">${r.s==='new'?'Disponible':'Próximamente'}</span>
+<h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><span class="meta">${esc(r.v)}</span>
+${r.u&&r.s==='new'?`<a class="btn" href="${esc(r.u)}" target="_blank" rel="noopener">Abrir gratis</a>`:`<span class="btn off" aria-disabled="true">Muy pronto</span>`}
+</article>`).join('');
+}
+</script>
+</body>
+</html>

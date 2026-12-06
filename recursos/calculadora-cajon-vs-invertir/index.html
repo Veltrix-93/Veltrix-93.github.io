@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora cajón vs invertir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano, claro y honesto; una herramienta de dinero para gente que empieza.
+   IDEA: la isla al atardecer del vídeo; dos torres, el cajón frente a lo invertido.
+   PICTURE: resultado gigante y gráfico vivo de las dos torres creciendo año a año.
+   COLOUR and TYPE: violeta noche + oro para el dinero, verde lo que crece, rojo la inflación; Montserrat ExtraBold + Nunito Sans.
+   LAYOUT: banda superior con título y resultado; controles a la izquierda y gráfico a la derecha; se apila en móvil. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f1,#140d2b);--ink:light-dark(#1d1533,#f4efff);--soft:light-dark(#5d5478,#b9b0d6);
+--card:light-dark(#ffffff,#1f1640);--line:light-dark(#e6dfef,#33295a);
+--gold:#f5b700;--goldd:light-dark(#9a6f00,#f5b700);--green:light-dark(#15803d,#22c55e);--red:light-dark(#c62828,#ff6b6b);--grey:light-dark(#8b84a3,#7d7699)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.hero{background:linear-gradient(160deg,#241450 0%,#4b1d6e 55%,#c2410c 130%);color:#fff}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(30px,5vw,48px)/1.05 Montserrat,sans-serif;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0;max-width:62ch;color:#e9defc}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.k{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px}
+.k span{display:block;font-size:14px;color:#e2d6fb}
+.k b{display:block;font:800 clamp(24px,4vw,40px)/1.1 Montserrat,sans-serif;white-space:nowrap}
+.k small{font-size:13px;color:#d8cbf3}
+.k.inv b{color:#ffd54a}.k.caj b{color:#ffb4b4}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.f{margin-bottom:16px}
+label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}
+label output{font-weight:800;color:var(--goldd);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:#f5b700}
+input[type=number]{width:100%;font:16px inherit;font-family:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
+input:focus-visible,button:focus-visible{outline:3px solid #f5b700;outline-offset:2px}
+.hint{font-size:13px;color:var(--soft);margin:2px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:#f5b700;color:#1d1533;border-color:#f5b700}
+.chartcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.chartcard h2{font:800 22px/1.2 Montserrat,sans-serif;margin:0 0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--soft);font-weight:700}
+.note{font-size:13px;color:var(--soft);max-width:80ch}
+.scroll{overflow-x:auto}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.big{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.k b{transition:color .3s}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<h1>¿Qué pasa con tu dinero en el cajón o invertido?</h1>
+<p class="lead">Mueve los controles y mira cómo crece cada torre. Los resultados están en euros de hoy, descontando la inflación, para que veas lo que de verdad podrás comprar.</p>
+<div class="big" aria-live="polite">
+<div class="k"><span>Lo que habrás aportado</span><b id="kA">—</b><small id="kAs"></small></div>
+<div class="k caj"><span>En el cajón (poder de compra)</span><b id="kC">—</b><small id="kCs"></small></div>
+<div class="k inv"><span>Invertido (poder de compra)</span><b id="kI">—</b><small id="kIs"></small></div>
+</div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+<form id="f" autocomplete="off">
+<div class="f"><label for="ini">Dinero inicial <output id="oIni"></output></label>
+<input type="number" id="ini" min="0" step="100" inputmode="decimal"></div>
+<div class="f"><label for="mes">Ahorro cada mes <output id="oMes"></output></label>
+<input type="range" id="mes" min="10" max="2000" step="10"></div>
+<div class="f"><label for="anos">Años <output id="oAnos"></output></label>
+<input type="range" id="anos" min="1" max="40" step="1"></div>
+<div class="f"><label for="rent">Rentabilidad anual supuesta <output id="oRent"></output></label>
+<input type="range" id="rent" min="0" max="12" step="0.5">
+<p class="hint">Es una suposición para el ejemplo, no una promesa. Prueba con valores bajos también.</p></div>
+<div class="f"><label for="inf">Inflación anual <output id="oInf"></output></label>
+<input type="range" id="inf" min="0" max="8" step="0.5"></div>
+<div class="f"><p style="margin:0 0 8px;font-weight:700">Mostrar cifras</p>
+<div class="btns"><button type="button" id="bReal" class="on">En euros de hoy</button><button type="button" id="bNom">Sin descontar inflación</button></div></div>
+<div class="btns"><button type="button" id="bEj">Ejemplo del vídeo</button></div>
+</form>
+
+<section class="chartcard">
+<h2 id="tt">Las dos torres, año a año</h2>
+<div class="legend"><span><i style="background:var(--gold)"></i>Invertido</span><span><i style="background:var(--red)"></i>En el cajón</span><span><i style="background:var(--grey)"></i>Lo aportado (sin descontar inflación)</span></div>
+<div class="fig"><svg id="s" role="img" aria-label="Gráfico de evolución del dinero en el cajón frente a invertido"></svg></div>
+<div class="scroll"><table><thead><tr><th>Año</th><th>Aportado</th><th>Cajón</th><th>Invertido</th><th>Diferencia</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+</div>
+<div class="wrap"><p class="note">Cálculo con aportación al final de cada mes, rentabilidad anual repartida entre 12 meses y sin comisiones ni impuestos, que en la realidad reducen el resultado. La rentabilidad de las inversiones no está garantizada y puede ser negativa algunos años. Esta herramienta es educativa y no es una recomendación de inversión.</p></div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const D={ini:0,mes:100,anos:20,rent:7,inf:3};
+let st={...D},real=true;
+try{const g=JSON.parse(localStorage.getItem('calc-cajon')||'null');if(g)st={...D,...g}}catch(e){}
+const eur=n=>Math.round(n).toLocaleString('es-ES')+' €';
+const short=n=>n>=1e6?(n/1e6).toLocaleString('es-ES',{maximumFractionDigits:1})+' M€':n>=1e4?Math.round(n/1e3)+' k€':eur(n);
+let rows=[];
+function calc(){
+  const r=st.rent/100/12,inf=st.inf/100;let bal=st.ini,ap=st.ini;rows=[{y:0,ap,caj:ap,inv:bal}];
+  for(let y=1;y<=st.anos;y++){for(let m=0;m<12;m++){bal=bal*(1+r)+st.mes;ap+=st.mes}
+    const d=real?Math.pow(1+inf,y):1;rows.push({y,ap,apN:ap,caj:ap/d,inv:bal/d})}
+}
+function sync(){
+  ['ini','mes','anos','rent','inf'].forEach(k=>{$(k).value=st[k]});
+  $('oIni').textContent=eur(st.ini);$('oMes').textContent=eur(st.mes);$('oAnos').textContent=st.anos+(st.anos==1?' año':' años');
+  $('oRent').textContent=st.rent.toLocaleString('es-ES')+' %';$('oInf').textContent=st.inf.toLocaleString('es-ES')+' %';
+  $('bReal').classList.toggle('on',real);$('bNom').classList.toggle('on',!real);
+}
+function render(){
+  calc();sync();
+  try{localStorage.setItem('calc-cajon',JSON.stringify(st))}catch(e){}
+  const L=rows[rows.length-1];
+  $('kA').textContent=eur(L.ap);$('kAs').textContent=eur(st.mes)+' al mes durante '+st.anos+' años';
+  $('kC').textContent=eur(L.caj);$('kI').textContent=eur(L.inv);
+  const lost=L.ap-L.caj;
+  $('kCs').textContent=real?(lost>0?'La inflación se come '+eur(lost):'Sin pérdida por inflación'):'Cifra sin descontar inflación';
+  $('kIs').textContent=(L.inv>=L.caj?'+':'')+eur(L.inv-L.caj)+' frente al cajón';
+  $('tt').textContent=real?'Las dos torres, año a año (en euros de hoy)':'Las dos torres, año a año (sin descontar inflación)';
+  const step=st.anos<=10?1:st.anos<=20?5:st.anos<=30?5:10;
+  $('tb').innerHTML=rows.filter(r=>r.y>0&&(r.y%step===0||r.y===st.anos)).map(r=>`<tr><td>${r.y}</td><td>${eur(r.ap)}</td><td>${eur(r.caj)}</td><td>${eur(r.inv)}</td><td>${(r.inv-r.caj>=0?'+':'')+eur(r.inv-r.caj)}</td></tr>`).join('');
+  draw();
+}
+const s=$('s');
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!rows.length)return;
+  const narrow=W<520,pl=narrow?44:64,pr=14,pt=14,pb=30;
+  const max=Math.max(...rows.map(r=>Math.max(r.inv,r.ap,r.caj)))*1.08||1;
+  const x=y=>pl+(W-pl-pr)*y/st.anos,y=v=>pt+(H-pt-pb)*(1-v/max);
+  const css=getComputedStyle(document.documentElement);
+  const col={g:'#f5b700',r:css.getPropertyValue('--red').trim()||'#ff6b6b',k:css.getPropertyValue('--grey').trim()||'#888',l:css.getPropertyValue('--line').trim()||'#ddd',t:css.getPropertyValue('--soft').trim()||'#777'};
+  const path=k=>rows.map((r,i)=>(i?'L':'M')+x(r.y).toFixed(1)+' '+y(r[k]).toFixed(1)).join('');
+  let g='';const ticks=4;
+  for(let i=0;i<=ticks;i++){const v=max/1.08*i/ticks,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="${col.l}"/><text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="12" fill="${col.t}">${short(v)}</text>`}
+  const xs=narrow?[0,st.anos]:[0,Math.round(st.anos/2),st.anos];
+  xs.forEach(a=>g+=`<text x="${x(a)}" y="${H-8}" text-anchor="middle" font-size="12" fill="${col.t}">Año ${a}</text>`);
+  const area=path('inv')+`L${x(st.anos)} ${y(0)}L${x(0)} ${y(0)}Z`;
+  const L=rows[rows.length-1];
+  s.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b700" stop-opacity=".35"/><stop offset="1" stop-color="#f5b700" stop-opacity="0"/></linearGradient></defs>${g}
+  <path d="${area}" fill="url(#ga)"/>
+  ${real?`<path d="${path('ap')}" fill="none" stroke="${col.k}" stroke-width="2" stroke-dasharray="5 5"/>`:''}
+  <path d="${path('caj')}" fill="none" stroke="${col.r}" stroke-width="3"/>
+  <path d="${path('inv')}" fill="none" stroke="${col.g}" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="${x(st.anos)}" cy="${y(L.inv)}" r="6" fill="${col.g}"/><circle cx="${x(st.anos)}" cy="${y(L.caj)}" r="5" fill="${col.r}"/>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+['mes','anos','rent','inf'].forEach(k=>$(k).addEventListener('input',e=>{st[k]=+e.target.value;render()}));
+$('ini').addEventListener('input',e=>{const v=Math.max(0,+e.target.value||0);st.ini=v;calc();render()});
+$('bReal').addEventListener('click',()=>{real=true;render()});
+$('bNom').addEventListener('click',()=>{real=false;render()});
+$('bEj').addEventListener('click',()=>{st={...D};real=false;render()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+render();
+}
+</script>
+</body>
+</html>

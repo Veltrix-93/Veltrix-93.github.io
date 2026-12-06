@@ -1,0 +1,26 @@
+# Web pública VELTRIX: aquí solo entran páginas HTML de recursos.
+# Nunca se publican claves ni archivos privados.
+.env
+.env.*
+*.env
+*.key
+*.pem
+*clave*
+*Clave*
+*CLAVE*
+*llave*
+*Llave*
+*LLAVE*
+*secret*
+*token*
+*password*
+*.txt
+*.json
+*.py
+*.mp3
+*.mp4
+__pycache__/
+node_modules/
+.venv/
+Thumbs.db
+desktop.ini
