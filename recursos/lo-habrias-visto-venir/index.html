@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Lo habrías visto venir? Señales de un dividendo en peligro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oro: #F5B700; --verde: #22C55E; --rojo: #FF6B6B; --ambar: #f59e0b;
+    --fondo: #14101f; --tarjeta: #1f1830; --borde: #33284a; --texto: #f4f1fa; --suave: #b9b0cc;
+    --campo: #2a2140;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --fondo: #f6f3fb; --tarjeta: #ffffff; --borde: #e2dbef; --texto: #1d1530; --suave: #5d5472;
+      --campo: #f3eff9; --rojo: #C62828; --verde: #15803d; --oro: #b58600; --ambar: #b45309; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.55 "Nunito Sans", system-ui, sans-serif; }
+  header { background: linear-gradient(160deg, #241450, #4b1d6e 55%, #c2410c); color: #fff; padding: 26px 18px 34px; text-align: center; }
+  header h1 { font: 800 1.5rem/1.2 Montserrat, sans-serif; margin: 0 0 8px; }
+  header p { margin: 0 auto; max-width: 30rem; opacity: .92; }
+  .fecha { display: inline-block; margin-top: 12px; background: rgba(255,255,255,.16); border-radius: 999px; padding: 4px 12px; font-size: .85rem; font-weight: 700; }
+  main { max-width: 36rem; margin: -18px auto 0; padding: 0 14px 30px; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+  h2 { font: 800 1.1rem/1.3 Montserrat, sans-serif; margin: 0 0 10px; }
+  h3 { font: 800 .95rem/1.3 Montserrat, sans-serif; margin: 14px 0 6px; }
+  .num { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--oro); color: #1d1530; font-size: .8rem; margin-right: 6px; vertical-align: 2px; }
+  p { margin: 6px 0; }
+  ul, ol { padding-left: 1.25rem; margin: 6px 0; } li { margin: 5px 0; }
+  .nota { font-size: .85rem; color: var(--suave); }
+  .oro { color: var(--oro); } .verde { color: var(--verde); } .rojo { color: var(--rojo); } .ambar { color: var(--ambar); }
+  a { color: var(--oro); }
+  nav.indice { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+  nav.indice a { flex: none; text-decoration: none; color: var(--texto); background: var(--campo); border: 1px solid var(--borde); border-radius: 999px; padding: 6px 12px; font-size: .85rem; font-weight: 700; }
+  .chuleta { border: 2px solid var(--oro); }
+  .chuleta .titulo { font: 800 1.2rem/1.2 Montserrat, sans-serif; margin: 0 0 10px; }
+  .luces { display: grid; gap: 8px; margin: 10px 0; }
+  .luz { display: flex; gap: 10px; align-items: flex-start; background: var(--campo); border-radius: 12px; padding: 10px 12px; }
+  .bola { flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; margin-top: 3px; }
+  .b-rojo { background: var(--rojo); } .b-ambar { background: var(--ambar); } .b-verde { background: var(--verde); }
+  /* Juego */
+  .caso { display: none; } .caso.activo { display: block; }
+  .pista { background: var(--campo); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+  .pista .botones { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .pista .explica { display: none; margin-top: 8px; font-size: .9rem; border-left: 3px solid var(--oro); padding-left: 10px; }
+  .pista.hecha .explica { display: block; }
+  button { font: 700 .9rem "Nunito Sans", sans-serif; border-radius: 999px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); padding: 7px 14px; cursor: pointer; }
+  button.elegido { border-color: var(--oro); background: var(--oro); color: #1d1530; }
+  button.principal { background: var(--oro); border-color: var(--oro); color: #1d1530; font-family: Montserrat, sans-serif; font-weight: 800; }
+  .pregunta { margin-top: 12px; padding: 12px; border: 2px dashed var(--borde); border-radius: 14px; text-align: center; }
+  .pregunta .botones { display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+  .revela { display: none; margin-top: 12px; border-radius: 14px; padding: 12px; background: var(--campo); }
+  .revela.ver { display: block; }
+  .marcador { font: 800 .9rem Montserrat, sans-serif; color: var(--suave); text-align: center; margin-top: 6px; }
+  /* Línea del tiempo */
+  .linea { list-style: none; padding: 0; margin: 8px 0; border-left: 3px solid var(--borde); }
+  .linea li { position: relative; padding: 0 0 10px 16px; }
+  .linea li::before { content: ""; position: absolute; left: -8px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--oro); }
+  .linea li.mal::before { background: var(--rojo); }
+  .linea b { font-family: Montserrat, sans-serif; }
+  /* Formularios */
+  label { display: block; font-weight: 700; margin: 10px 0 4px; font-size: .92rem; }
+  input[type=number] { width: 100%; font: 700 1.05rem "Nunito Sans", sans-serif; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--borde); background: var(--campo); color: var(--texto); }
+  .si-no { display: flex; gap: 6px; }
+  .fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .resultado { margin-top: 14px; border-radius: 14px; padding: 14px; background: var(--campo); text-align: center; }
+  .resultado .grande { font: 800 1.6rem/1.2 Montserrat, sans-serif; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .caja { border-radius: 14px; padding: 12px; background: var(--tarjeta); border: 1px solid var(--borde); text-align: center; }
+  .caja small { display: block; color: var(--suave); }
+  .caja b { display: block; font: 800 1.25rem Montserrat, sans-serif; }
+  .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .pasos { counter-reset: p; list-style: none; padding: 0; }
+  .pasos li { counter-increment: p; display: flex; gap: 8px; align-items: flex-start; }
+  .pasos li::before { content: counter(p); flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--verde); color: #fff; font: 800 .75rem/1.4rem Montserrat, sans-serif; text-align: center; margin-top: 2px; }
+  .aviso { border-left: 4px solid var(--rojo); padding: 8px 12px; background: var(--campo); border-radius: 0 12px 12px 0; font-size: .88rem; margin-top: 12px; }
+  footer { font-size: .82rem; color: var(--suave); text-align: center; padding: 0 18px 34px; max-width: 36rem; margin: 0 auto; }
+  footer .marca { font: 800 1rem Montserrat, sans-serif; color: var(--texto); letter-spacing: .12em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>¿Lo habrías visto venir?</h1>
+  <p>Juega con dos casos reales de dividendos que se rompieron, aprende las señales y comprueba cualquier empresa en 5 minutos.</p>
+  <span class="fecha">Datos comprobados a 5 de diciembre de 2026</span>
+</header>
+
+<main>
+  <nav class="indice" aria-label="Índice">
+    <a href="#chuleta">Chuleta</a><a href="#juego">Juego</a><a href="#historias">Qué pasó</a><a href="#recorte">Calculadora</a>
+    <a href="#semaforo">Semáforo</a><a href="#paso-a-paso">5 minutos</a><a href="#limites">Límites</a>
+  </nav>
+
+  <!-- 1. Chuleta -->
+  <section class="tarjeta chuleta" id="chuleta">
+    <p class="titulo">📌 La chuleta (haz captura)</p>
+    <p><b>La racha mira al pasado.</b> Que una empresa lleve décadas subiendo el dividendo no obliga a que lo siga haciendo. Antes de fiarte, hazte tres preguntas:</p>
+    <div class="luces">
+      <div class="luz"><span class="bola b-rojo"></span><div><b>¿Debe mucho o habla de «reducir deuda»?</b><br><span class="nota">Si necesita el dinero para pagar lo que debe, el dividendo es lo primero que se puede tocar.</span></div></div>
+      <div class="luz"><span class="bola b-ambar"></span><div><b>¿Tiene pleitos, multas o acuerdos judiciales grandes?</b><br><span class="nota">Son pagos que salen de la misma caja que el dividendo.</span></div></div>
+      <div class="luz"><span class="bola b-verde"></span><div><b>¿Reparte casi todo lo que gana… o más?</b><br><span class="nota">Si el dividendo es mayor que el beneficio, se paga con ahorros o con deuda. Eso no dura para siempre.</span></div></div>
+    </div>
+    <p class="nota">Y una cuarta: <b>¿se va a dividir, fusionar o vender una parte?</b> Los cambios grandes suelen traer un dividendo nuevo.</p>
+    <p class="nota">Son preguntas para pensar, no una fórmula que prediga recortes. Educativo; no es una recomendación de inversión.</p>
+  </section>
+
+  <!-- 2. Juego -->
+  <section class="tarjeta" id="juego">
+    <h2><span class="num">1</span>El juego: ¿señal de alarma o normal?</h2>
+    <p>Dos empresas reales que llevaban décadas subiendo el dividendo. Te enseño lo que se sabía <b>antes</b> del recorte. Marca cada pista y, al final, apuesta.</p>
+    <div id="casos"></div>
+    <p class="marcador" id="marcador"></p>
+  </section>
+
+  <!-- 3. Historias -->
+  <section class="tarjeta" id="historias">
+    <h2><span class="num">2</span>Qué pasó, paso a paso</h2>
+    <h3>🟨 3M (la de las notas adhesivas)</h3>
+    <ul class="linea">
+      <li class="mal"><b>Junio de 2023.</b> Acuerdo con empresas de agua potable por químicos (PFAS): hasta 10.300 M$ en valor presente, a pagar en 13 años.</li>
+      <li class="mal"><b>Agosto de 2023.</b> Acuerdo por los tapones para los oídos de uso militar: 6.000 M$ entre 2023 y 2029.</li>
+      <li><b>Febrero de 2024.</b> Último dividendo antes del recorte: 1,51 $ por acción y trimestre.</li>
+      <li><b>1 de abril de 2024.</b> Se separa su negocio de salud, Solventum. Por cada 4 acciones de 3M se recibió 1 de Solventum.</li>
+      <li class="mal"><b>Mayo de 2024.</b> Nuevo dividendo: 0,70 $ por trimestre (−53,6 %). Nueva política: repartir alrededor del 40 % del flujo de caja libre ajustado.</li>
+      <li><b>2026.</b> Sigue pagando y lo ha subido: 0,78 $ por trimestre.</li>
+    </ul>
+    <h3>🟩 Walgreens (cadena de farmacias)</h3>
+    <ul class="linea">
+      <li class="mal"><b>Noviembre de 2022.</b> Acuerdos por los opioides. En el trimestre cerrado el 30-11-2022 apunta un cargo de unos 5.200 M$ y pierde unos 3.700 M$.</li>
+      <li class="mal"><b>Enero de 2024.</b> Recorta el dividendo de 0,48 $ a 0,25 $ por trimestre (−47,9 %) para «reforzar el balance y la caja». Iba a ser su año 48 subiéndolo.</li>
+      <li class="mal"><b>30 de enero de 2025.</b> Suspende el dividendo, después de más de 90 años pagándolo, para reducir deuda.</li>
+      <li class="mal"><b>28 de agosto de 2025.</b> La compra Sycamore Partners: 11,45 $ por acción en efectivo (más hasta 3 $ si se venden activos de VillageMD). Deja de cotizar. Su máximo, hacia 2015, había superado los 97 $.</li>
+    </ul>
+    <p class="nota"><b>Fuentes:</b> notas de prensa de 3M (22-06-2023, 29-08-2023, 06-02-2024, 08-03-2024, 30-04-2024, 14-05-2024, 03-11-2026); Walgreens: nota del 04-01-2024, 8-K del 30-01-2025 (SEC) NPR (05-01-2023) y resultados del año fiscal 2023 (12-10-2023); nota de Sycamore Partners (28-08-2025); máximo de la acción: AP (28-08-2025).</p>
+  </section>
+
+  <!-- 4. Calculadora del recorte -->
+  <section class="tarjeta" id="recorte">
+    <h2><span class="num">3</span>Calculadora: ¿cuánto te quita un recorte?</h2>
+    <p>Pon tus acciones y el dividendo por trimestre antes y después. Sirve para cualquier empresa.</p>
+    <label for="acc">Número de acciones</label>
+    <input type="number" id="acc" min="0" step="1" value="100" inputmode="numeric">
+    <div class="fila2">
+      <div><label for="antes">Dividendo antes (por trimestre)</label><input type="number" id="antes" min="0" step="0.01" value="1.51" inputmode="decimal"></div>
+      <div><label for="despues">Dividendo después (por trimestre)</label><input type="number" id="despues" min="0" step="0.01" value="0.70" inputmode="decimal"></div>
+    </div>
+    <div class="acciones">
+      <button class="principal" id="ej3m">Ejemplo del vídeo: 3M</button>
+      <button id="ejwba">Ejemplo: Walgreens 2024</button>
+      <button id="ejcero">Walgreens 2025 (a cero)</button>
+    </div>
+    <div class="resultado">
+      <div class="dos">
+        <div class="caja"><small>Cobrabas al año</small><b class="oro" id="rAntes">—</b></div>
+        <div class="caja"><small>Ahora cobras al año</small><b class="rojo" id="rDespues">—</b></div>
+      </div>
+      <p class="grande" id="rCambio" style="margin-top:12px">—</p>
+      <p class="nota" id="rFrase"></p>
+    </div>
+    <p class="nota">En la misma moneda en la que paga la empresa (las de EE. UU., en dólares). Sin impuestos, comisiones ni cambio de moneda.</p>
+  </section>
+
+  <!-- 5. Semáforo -->
+  <section class="tarjeta" id="semaforo">
+    <h2><span class="num">4</span>Semáforo: revisa una empresa</h2>
+    <p>Responde con lo que encuentres en el paso a paso de abajo. El semáforo cuenta cuántas señales hay; no adivina el futuro.</p>
+    <div class="fila2">
+      <div><label for="div">Dividendo por acción al año</label><input type="number" id="div" min="0" step="0.01" inputmode="decimal" placeholder="Ej.: 2,12"></div>
+      <div><label for="ben">Beneficio por acción al año</label><input type="number" id="ben" step="0.01" inputmode="decimal" placeholder="Puede ser negativo"></div>
+    </div>
+    <p class="nota" id="pctNota">Con estos dos datos calculo qué parte del beneficio reparte.</p>
+    <label>¿Tiene pleitos, multas o acuerdos judiciales grandes?</label>
+    <div class="si-no" data-campo="pleitos"><button data-v="si">Sí</button><button data-v="no">No</button><button data-v="ns">No lo sé</button></div>
+    <label>¿Debe mucho, o dice que tiene que reducir deuda?</label>
+    <div class="si-no" data-campo="deuda"><button data-v="si">Sí</button><button data-v="no">No</button><button data-v="ns">No lo sé</button></div>
+    <label>¿Se va a dividir, fusionar o vender una parte grande?</label>
+    <div class="si-no" data-campo="cambio"><button data-v="si">Sí</button><button data-v="no">No</button><button data-v="ns">No lo sé</button></div>
+    <div class="resultado" id="semRes">
+      <p class="grande" id="semTxt">Rellena los datos</p>
+      <p class="nota" id="semDetalle"></p>
+    </div>
+    <div class="acciones">
+      <button id="semEj">Ejemplo: Walgreens antes del recorte</button>
+      <button id="semBorrar">Borrar</button>
+    </div>
+    <p class="nota"><b>Ojo con el «beneficio ajustado».</b> En su año fiscal 2023, Walgreens perdió 3,57 $ por acción, pero su beneficio «ajustado» (sin el gasto de los opioides) fue de 3,98 $. Con el ajustado, repartía solo un 48 %. Mira siempre las dos cifras y pregúntate si ese gasto «puntual» se va a repetir.</p>
+    <p class="nota">Umbrales orientativos de esta guía (no son una regla oficial): repartir más del 100 % del beneficio = rojo; entre el 75 % y el 100 % = ámbar. Algunos tipos de empresa reparten mucho por norma, así que compara siempre con su propia historia.</p>
+  </section>
+
+  <!-- 6. Paso a paso -->
+  <section class="tarjeta" id="paso-a-paso">
+    <h2><span class="num">5</span>Compruébalo tú en 5 minutos</h2>
+    <ol class="pasos">
+      <li><div><b>Busca «[empresa] investor relations»</b> (relación con inversores). Es la web oficial de la empresa para accionistas: allí están las notas de dividendos y los resultados.</div></li>
+      <li><div><b>Lee las últimas notas de dividendo.</b> ¿Lo suben, lo mantienen o lo bajan? ¿Cambian su «política de dividendo»?</div></li>
+      <li><div><b>Abre los últimos resultados</b> y busca dos cifras: el beneficio por acción (<i>EPS</i>) y el dividendo por acción. Ponlas en el semáforo.</div></li>
+      <li><div><b>Busca en ese documento</b> las palabras «litigation», «settlement» (acuerdo judicial) y «debt» (deuda). Las de EE. UU. publican su informe anual (10-K) en la web de la SEC; las españolas, en la CNMV.</div></li>
+      <li><div><b>Mira si hay cambios grandes anunciados:</b> «spin-off» (escisión), fusión o venta de una parte. Después, responde al semáforo.</div></li>
+    </ol>
+    <div class="aviso">Una empresa con todas las luces en verde también puede recortar, y una con luces rojas puede salir adelante. Esto sirve para hacerte buenas preguntas, no para decidir qué comprar o vender.</div>
+  </section>
+
+  <!-- 7. Límites -->
+  <section class="tarjeta" id="limites">
+    <h2><span class="num">6</span>Lo que esta guía no dice</h2>
+    <ul>
+      <li>No dice que 3M o cualquier otra empresa sea buena o mala compra hoy. 3M sigue pagando dividendo.</li>
+      <li>El beneficio contable puede caer por un gasto puntual (como un acuerdo judicial) aunque el negocio siga generando caja. Por eso hay que mirar varias señales, no una sola.</li>
+      <li>Una sola empresa puede fallar. Repartir el dinero entre muchas reduce el daño de un recorte, aunque no lo elimina.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p class="marca">VELTRIX</p>
+  <p>Esta guía es educativa. Antes de invertir, consulta con un asesor financiero registrado en la CNMV.</p>
+  <p>Herramienta educativa. Cálculo sin comisiones ni impuestos. La rentabilidad no está garantizada y puede ser negativa. No es una recomendación de inversión.</p>
+  <p>Datos históricos comprobados a 5 de diciembre de 2026. Sin relación con ninguna de las empresas citadas.</p>
+</footer>
+
+<script>
+// ---------- Juego ----------
+const CASOS = [
+  {
+    nombre: "Empresa A", real: "3M", fecha: "principios de 2024",
+    pistas: [
+      { t: "Lleva más de 60 años seguidos subiendo el dividendo.", alarma: false,
+        e: "Normal… pero no protege. La racha mira al pasado: no es una promesa." },
+      { t: "En 2023 firma dos acuerdos judiciales: hasta 16.300 M$ entre los dos.", alarma: true,
+        e: "Señal de alarma: ese dinero sale de la misma caja que paga el dividendo." },
+      { t: "Va a separar uno de sus negocios en otra empresa.", alarma: true,
+        e: "Señal de alarma: tras una escisión, la empresa que queda es más pequeña y suele fijar un dividendo nuevo." },
+      { t: "Paga el dividendo cada trimestre, como siempre.", alarma: false,
+        e: "Normal: es lo habitual en las empresas de EE. UU." },
+    ],
+    final: "¿Crees que recortará el dividendo?",
+    revela: "<b>Sí.</b> En mayo de 2024 pasó de <b>1,51 $</b> a <b>0,70 $</b> por trimestre (−53,6 %). Con 100 acciones, de <b>604 $</b> a <b>280 $</b> al año. Sigue pagando: en 2026, 0,78 $.",
+  },
+  {
+    nombre: "Empresa B", real: "Walgreens", fecha: "finales de 2023",
+    pistas: [
+      { t: "Lleva casi 50 años seguidos subiendo el dividendo.", alarma: false,
+        e: "Normal… pero no protege: la racha mira al pasado." },
+      { t: "En noviembre de 2022 cierra acuerdos por los opioides: un cargo de unos 5.200 M$.", alarma: true,
+        e: "Señal de alarma: un pleito enorme que se paga durante años." },
+      { t: "Pierde unos 3.700 M$ en un solo trimestre (el cerrado el 30-11-2022).", alarma: true,
+        e: "Señal de alarma: si pierdes dinero y sigues pagando dividendo, repartes más de lo que ganas." },
+      { t: "Su acción está muy por debajo de su máximo (más de 97 $ hacia 2015).", alarma: true,
+        e: "Señal a vigilar: el mercado lleva años desconfiando. No es una prueba por sí sola." },
+    ],
+    final: "¿Crees que recortará el dividendo?",
+    revela: "<b>Sí, y más.</b> En enero de 2024 lo recortó de <b>0,48 $</b> a <b>0,25 $</b>; en enero de 2025 lo suspendió, tras más de 90 años pagándolo, para reducir deuda. En agosto de 2025 la compraron a <b>11,45 $</b> por acción y dejó la bolsa.",
+  },
+];
+
+const CLAVE = "veltrix-corona-v1";
+let estado = { juego: {}, calc: null, sem: {} };
+try { estado = Object.assign(estado, JSON.parse(localStorage.getItem(CLAVE)) || {}); } catch (e) {}
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
+
+const cont = document.getElementById("casos");
+CASOS.forEach((c, i) => {
+  const div = document.createElement("div");
+  div.className = "caso" + (i === 0 ? " activo" : "");
+  div.innerHTML = `<h3>${c.nombre} · lo que se sabía a ${c.fecha}</h3>` +
+    c.pistas.map((p, j) => `<div class="pista" data-c="${i}" data-p="${j}"><div>${p.t}</div>
+      <div class="botones"><button data-r="alarma">🚨 Señal de alarma</button><button data-r="normal">✅ Normal</button></div>
+      <div class="explica"></div></div>`).join("") +
+    `<div class="pregunta"><b>${c.final}</b><div class="botones"><button data-f="si">Sí</button><button data-f="no">No</button></div></div>
+     <div class="revela"><p>Era <b>${c.real}</b>. ${c.revela}</p>
+     ${i < CASOS.length - 1 ? '<button class="principal" data-sig="1">Siguiente caso →</button>' : '<button data-reinicia="1">Volver a jugar</button>'}</div>`;
+  cont.appendChild(div);
+});
+
+function pintarJuego() {
+  let aciertos = 0, total = 0;
+  document.querySelectorAll(".pista").forEach((el) => {
+    const c = +el.dataset.c, p = +el.dataset.p, r = estado.juego[`${c}-${p}`];
+    const pista = CASOS[c].pistas[p];
+    el.classList.toggle("hecha", !!r);
+    el.querySelectorAll("button").forEach((b) => b.classList.toggle("elegido", b.dataset.r === r));
+    if (r) {
+      total++;
+      const bien = (r === "alarma") === pista.alarma;
+      if (bien) aciertos++;
+      el.querySelector(".explica").innerHTML = (bien ? "✔️ " : "✖️ ") + pista.e;
+    }
+  });
+  document.querySelectorAll(".caso").forEach((el, i) => {
+    const f = estado.juego[`f${i}`];
+    el.querySelectorAll("[data-f]").forEach((b) => b.classList.toggle("elegido", b.dataset.f === f));
+    el.querySelector(".revela").classList.toggle("ver", !!f);
+  });
+  document.getElementById("marcador").textContent = total ? `Señales bien vistas: ${aciertos} de ${total}` : "";
+}
+cont.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  const pista = b.closest(".pista");
+  if (pista && b.dataset.r) estado.juego[`${pista.dataset.c}-${pista.dataset.p}`] = b.dataset.r;
+  const caso = b.closest(".caso");
+  const i = [...document.querySelectorAll(".caso")].indexOf(caso);
+  if (b.dataset.f) estado.juego[`f${i}`] = b.dataset.f;
+  if (b.dataset.sig) {
+    caso.classList.remove("activo");
+    caso.nextElementSibling.classList.add("activo");
+    caso.nextElementSibling.scrollIntoView({ block: "start" });
+  }
+  if (b.dataset.reinicia) {
+    estado.juego = {};
+    document.querySelectorAll(".caso").forEach((el, k) => el.classList.toggle("activo", k === 0));
+  }
+  guardar();
+  pintarJuego();
+});
+pintarJuego();
+
+// ---------- Calculadora del recorte ----------
+const fmt = (v, d = 2) => v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+const $ = (id) => document.getElementById(id);
+const num = (id) => { const v = parseFloat(String($(id).value).replace(",", ".")); return isFinite(v) ? v : NaN; };
+
+function calcular() {
+  const a = num("acc"), x = num("antes"), y = num("despues");
+  if (!(a >= 0) || !(x >= 0) || !(y >= 0)) { $("rCambio").textContent = "Revisa los datos"; return; }
+  const antes = a * x * 4, despues = a * y * 4;
+  $("rAntes").textContent = fmt(antes, 0) + " $";
+  $("rDespues").textContent = fmt(despues, 0) + " $";
+  if (x === 0) { $("rCambio").textContent = "—"; $("rFrase").textContent = ""; }
+  else {
+    const pct = (y / x - 1) * 100;
+    $("rCambio").textContent = (pct > 0 ? "+" : "") + fmt(pct, 1) + " %";
+    $("rCambio").className = "grande " + (pct < 0 ? "rojo" : "verde");
+    $("rFrase").textContent = pct < 0 ? `Dejas de cobrar ${fmt(antes - despues, 0)} $ al año.` : "No hay recorte.";
+  }
+  estado.calc = { acc: $("acc").value, antes: $("antes").value, despues: $("despues").value };
+  guardar();
+}
+["acc", "antes", "despues"].forEach((id) => $(id).addEventListener("input", calcular));
+const ponerCalc = (a, x, y) => { $("acc").value = a; $("antes").value = x; $("despues").value = y; calcular(); };
+$("ej3m").onclick = () => ponerCalc(100, 1.51, 0.70);
+$("ejwba").onclick = () => ponerCalc(100, 0.48, 0.25);
+$("ejcero").onclick = () => ponerCalc(100, 0.48, 0);
+if (estado.calc) { $("acc").value = estado.calc.acc; $("antes").value = estado.calc.antes; $("despues").value = estado.calc.despues; }
+calcular();
+
+// ---------- Semáforo ----------
+function pintarSemaforo() {
+  document.querySelectorAll(".si-no").forEach((g) => {
+    g.querySelectorAll("button").forEach((b) => b.classList.toggle("elegido", estado.sem[g.dataset.campo] === b.dataset.v));
+  });
+  const d = num("div"), b = num("ben");
+  let rojas = 0, ambar = 0;
+  const detalles = [];
+  if (isFinite(d) && isFinite(b) && d > 0) {
+    if (b <= 0) { rojas++; detalles.push("Pierde dinero y aun así reparte: el dividendo sale de ahorros o de deuda."); $("pctNota").textContent = "Beneficio cero o negativo: reparte más de lo que gana."; }
+    else {
+      const pct = (d / b) * 100;
+      $("pctNota").textContent = `Reparte el ${fmt(pct, 0)} % de su beneficio.`;
+      if (pct > 100) { rojas++; detalles.push(`Reparte el ${fmt(pct, 0)} % del beneficio: más de lo que gana.`); }
+      else if (pct >= 75) { ambar++; detalles.push(`Reparte el ${fmt(pct, 0)} % del beneficio: poco margen.`); }
+    }
+  } else $("pctNota").textContent = "Con estos dos datos calculo qué parte del beneficio reparte.";
+  const txt = { pleitos: "Pleitos o acuerdos judiciales grandes.", deuda: "Mucha deuda o planes para reducirla.", cambio: "Cambio grande anunciado (escisión, fusión o venta)." };
+  for (const k of ["pleitos", "deuda"]) if (estado.sem[k] === "si") { rojas++; detalles.push(txt[k]); }
+  if (estado.sem.cambio === "si") { ambar++; detalles.push(txt.cambio); }
+  const dudas = ["pleitos", "deuda", "cambio"].filter((k) => estado.sem[k] === "ns").length;
+  const algo = (isFinite(d) && isFinite(b)) || Object.keys(estado.sem).length;
+  let t, c;
+  if (!algo) { t = "Rellena los datos"; c = ""; }
+  else if (rojas >= 2) { t = "🔴 Varias señales de alarma"; c = "rojo"; }
+  else if (rojas === 1 || ambar >= 1) { t = "🟠 Hay algo que vigilar"; c = "ambar"; }
+  else { t = "🟢 Sin señales en lo que has mirado"; c = "verde"; }
+  $("semTxt").textContent = t;
+  $("semTxt").className = "grande " + c;
+  $("semDetalle").textContent = detalles.join(" ") + (dudas ? ` Te faltan ${dudas} respuesta(s): búscalas en el paso a paso.` : "");
+  estado.sem.div = $("div").value; estado.sem.ben = $("ben").value;
+  guardar();
+}
+document.querySelectorAll(".si-no").forEach((g) => g.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  estado.sem[g.dataset.campo] = b.dataset.v; pintarSemaforo();
+}));
+["div", "ben"].forEach((id) => $(id).addEventListener("input", pintarSemaforo));
+// Ejemplo con lo que se sabía de Walgreens al cerrar su año fiscal 2023 (31-08-2023): beneficio por acción de −3,57 $
+// (resultados del 12-10-2023), pleitos por los opioides y deuda. Dividendo anual antes del recorte: 4 × 0,48 $.
+$("semEj").onclick = () => {
+  $("div").value = 1.92; $("ben").value = -3.57;
+  estado.sem = Object.assign(estado.sem, { pleitos: "si", deuda: "si", cambio: "no" });
+  pintarSemaforo();
+};
+$("semBorrar").onclick = () => { $("div").value = ""; $("ben").value = ""; estado.sem = {}; pintarSemaforo(); };
+if (estado.sem.div) $("div").value = estado.sem.div;
+if (estado.sem.ben) $("ben").value = estado.sem.ben;
+pintarSemaforo();
+</script>
+</body>
+</html>

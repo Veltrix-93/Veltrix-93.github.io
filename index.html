@@ -104,9 +104,11 @@ h2{font:800 26px/1.15 Montserrat,sans-serif;margin:0 0 6px}
 // s:'new' = Disponible (botón activo); s:'soon' = Próximamente (botón apagado aunque ya tenga enlace).
 // u: ruta relativa a la carpeta del recurso, p. ej. 'recursos/mi-recurso/'.
 const R=[
-{t:'Calculadora: el cajón vs invertir',d:'Elige cuánto ahorras al mes, durante cuántos años y con qué inflación, y mira cuánto tendrías guardándolo en el cajón o invertido.',v:'Vídeo: 100 € al mes en el cajón NO son 24.000 €',u:'recursos/calculadora-cajon-vs-invertir/',s:'new'},
+{t:'Calculadora del décimo de Navidad',d:'Cuánto gastas, cuánto vuelve de media, tus probabilidades, la tabla de premios con lo que cobras tras Hacienda (también si compartes décimo), qué hacer si te toca y qué pasaría con ese dinero ahorrado.',v:'Vídeo: Lo que nadie te cuenta del décimo de Navidad',u:'recursos/calculadora-decimo-navidad/',s:'soon'},
+{t:'¿Lo habrías visto venir? Señales de un dividendo en peligro',d:'Juego con dos casos reales (3M y Walgreens), qué pasó paso a paso, calculadora de cuánto te quita un recorte, semáforo de señales y cómo comprobar cualquier empresa en 5 minutos.',v:'Vídeo: ¿Por qué perdió la corona? (3M y Walgreens)',u:'recursos/lo-habrias-visto-venir/',s:'soon'},
 {t:'Guía: los aristócratas del dividendo',d:'Qué son, qué requisitos cumplen, cuánto pagan cada trimestre y cómo empezar paso a paso, con calculadora incluida.',v:'Vídeo: Los aristócratas del dividendo',u:'recursos/aristocratas-del-dividendo/',s:'new'},
-{t:'Cómo saber si un dividendo es seguro',d:'Las señales que avisan antes de que una empresa recorte lo que paga a sus accionistas.',v:'Próximamente',u:'',s:'soon'}
+{t:'Calculadora de dividendos',d:'Cuánto cobrarías en cada pago, cómo queda frente a un depósito y cuánto haría falta para vivir de dividendos, con los impuestos de España.',v:'Vídeo: Dividendos: ¿más que el banco?',u:'recursos/calculadora-dividendos/',s:'soon'},
+{t:'Calculadora: el cajón vs invertir',d:'Elige cuánto ahorras al mes, durante cuántos años y con qué inflación, y mira cuánto tendrías guardándolo en el cajón o invertido.',v:'Vídeo: 100 € al mes en el cajón NO son 24.000 €',u:'recursos/calculadora-cajon-vs-invertir/',s:'new'},
 ];
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('cards').innerHTML=R.map(r=>`<article class="card">

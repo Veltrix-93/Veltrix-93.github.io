@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de dividendos: ¿cuánto te pagan y cuánto necesitas?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oro: #F5B700; --verde: #22C55E; --rojo: #FF6B6B;
+    --fondo: #14101f; --tarjeta: #1f1830; --borde: #33284a; --texto: #f4f1fa; --suave: #b9b0cc;
+    --campo: #2a2140;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --fondo: #f6f3fb; --tarjeta: #ffffff; --borde: #e2dbef; --texto: #1d1530; --suave: #5d5472;
+      --campo: #f3eff9; --rojo: #C62828; --verde: #15803d; --oro: #b58600; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.5 "Nunito Sans", system-ui, sans-serif; }
+  header { background: linear-gradient(160deg, #241450, #4b1d6e 55%, #c2410c); color: #fff; padding: 28px 18px 34px; text-align: center; }
+  header h1 { font: 800 1.5rem/1.2 Montserrat, sans-serif; margin: 0 0 8px; }
+  header p { margin: 0 auto; max-width: 30rem; opacity: .9; }
+  main { max-width: 34rem; margin: -18px auto 0; padding: 0 14px 40px; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+  h2 { font: 800 1.05rem/1.3 Montserrat, sans-serif; margin: 0 0 12px; }
+  label { display: block; font-weight: 700; margin: 12px 0 4px; }
+  .ayuda { font-size: .85rem; color: var(--suave); margin: 2px 0 0; }
+  input, select { width: 100%; padding: 12px; font: inherit; color: var(--texto); background: var(--campo);
+    border: 1px solid var(--borde); border-radius: 12px; }
+  input:focus, select:focus { outline: 2px solid var(--oro); }
+  .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .botones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  button { font: 800 .9rem Montserrat, sans-serif; border: 0; border-radius: 999px; padding: 11px 16px; cursor: pointer; }
+  .principal { background: var(--oro); color: #1d1530; }
+  .secundario { background: transparent; color: var(--texto); border: 1px solid var(--borde); }
+  .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-weight: 400; }
+  .check input { width: auto; margin-top: 4px; }
+  .grande { font: 800 2.1rem/1.1 Montserrat, sans-serif; color: var(--oro); margin: 4px 0; }
+  .comparar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .caja { border-radius: 14px; padding: 12px; background: var(--campo); }
+  .caja b { font: 800 1.35rem Montserrat, sans-serif; display: block; }
+  .caja small { color: var(--suave); }
+  .oro { color: var(--oro); } .verde { color: var(--verde); } .rojo { color: var(--rojo); }
+  .calendario { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+  .mes { text-align: center; border-radius: 10px; padding: 8px 2px; background: var(--campo); font-size: .8rem; color: var(--suave); }
+  .mes.cobra { background: var(--oro); color: #1d1530; font-weight: 700; }
+  .barra { height: 12px; border-radius: 999px; background: var(--campo); overflow: hidden; margin: 8px 0 4px; }
+  .barra i { display: block; height: 100%; background: var(--verde); width: 0; transition: width .4s; }
+  ul { padding-left: 1.2rem; margin: 6px 0; } li { margin: 6px 0; }
+  .nota { font-size: .85rem; color: var(--suave); }
+  footer { font-size: .8rem; color: var(--suave); text-align: center; padding: 0 18px 30px; max-width: 34rem; margin: 0 auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Calculadora de dividendos</h1>
+  <p>Cuánto te pagaría cada cobro, cómo queda frente a un depósito y cuánto haría falta para vivir de ello.</p>
+</header>
+<main>
+  <section class="tarjeta">
+    <h2>1. Tus números</h2>
+    <label for="capital">Dinero invertido (€)</label>
+    <input id="capital" type="number" inputmode="decimal" min="0" step="100">
+    <div class="fila">
+      <div>
+        <label for="rent">Rentabilidad por dividendo (%)</label>
+        <input id="rent" type="number" inputmode="decimal" min="0" step="0.01">
+      </div>
+      <div>
+        <label for="frec">¿Cada cuánto paga?</label>
+        <select id="frec">
+          <option value="12">Cada mes</option>
+          <option value="4">Cada 3 meses</option>
+          <option value="2">Cada 6 meses</option>
+          <option value="1">Una vez al año</option>
+        </select>
+      </div>
+    </div>
+    <p class="ayuda">Rentabilidad por dividendo = lo que paga al año ÷ precio de la acción. Cambia cada día con el precio.</p>
+    <div class="fila">
+      <div>
+        <label for="tae">Depósito para comparar (TAE %)</label>
+        <input id="tae" type="number" inputmode="decimal" min="0" step="0.01">
+      </div>
+      <div>
+        <label for="meta">Meta: cobrar al mes (€ netos)</label>
+        <input id="meta" type="number" inputmode="decimal" min="0" step="50">
+      </div>
+    </div>
+    <label class="check"><input id="imp" type="checkbox"> <span>Aplicar impuestos de España (base del ahorro: 19 % hasta 6.000 €, 21 %, 23 %, 27 % y 30 %). Desmárcalo si vives en otro país: allí los impuestos son otros.</span></label>
+    <div class="botones">
+      <button class="principal" id="ejemplo" type="button">Ejemplo del vídeo</button>
+      <button class="secundario" id="borrar" type="button">Empezar de cero</button>
+    </div>
+  </section>
+
+  <section class="tarjeta" aria-live="polite">
+    <h2>2. Lo que te pagaría</h2>
+    <div class="nota" id="txtCobro">En cada cobro</div>
+    <div class="grande" id="cobro">—</div>
+    <div class="nota" id="txtCobroNeto"></div>
+    <div class="calendario" id="cal"></div>
+  </section>
+
+  <section class="tarjeta">
+    <h2>3. Frente a un depósito (un año)</h2>
+    <div class="comparar">
+      <div class="caja"><small>Dividendos</small><b class="oro" id="divAnual">—</b><small id="divNeto"></small></div>
+      <div class="caja"><small>Depósito</small><b class="verde" id="depAnual">—</b><small id="depNeto"></small></div>
+    </div>
+    <p id="veredicto" style="margin-bottom:0"></p>
+    <ul class="nota">
+      <li><b>Depósito:</b> el interés está pactado y el dinero está cubierto por el Fondo de Garantía de Depósitos hasta 100.000 € por persona y banco (en España).</li>
+      <li><b>Acciones:</b> nada está garantizado. El precio puede bajar, la empresa puede recortar o quitar el dividendo y, si cobra en dólares, el cambio puede jugar en contra.</li>
+      <li><b>Ojo:</b> el día en que la acción deja de dar derecho al dividendo (fecha ex-dividendo), su precio suele bajar más o menos lo que va a pagar. El dividendo no es dinero «extra».</li>
+      <li>Aquí solo se compara lo que se cobra, no lo que puede subir o bajar la acción.</li>
+    </ul>
+  </section>
+
+  <section class="tarjeta">
+    <h2>4. ¿Cuánto hace falta para vivir de ello?</h2>
+    <div class="nota" id="txtMeta">Para cobrar tu meta al mes necesitarías invertir</div>
+    <div class="grande" id="necesario">—</div>
+    <div class="barra"><i id="progreso"></i></div>
+    <div class="nota" id="txtProgreso"></div>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Cómo funciona un dividendo, en 4 frases</h2>
+    <ul>
+      <li>Una empresa que gana dinero puede repartir una parte entre sus accionistas: eso es el dividendo.</li>
+      <li>Se paga por acción. Cuantas más acciones tienes, más cobras.</li>
+      <li>La empresa decide cada vez cuánto paga. Puede subirlo, bajarlo o dejar de pagarlo.</li>
+      <li>Muchos países retienen impuestos en origen. En España, los dividendos y los intereses tributan en la base del ahorro.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  Herramienta educativa. Cálculo sin comisiones ni tipo de cambio; los impuestos son una aproximación para España, suponiendo que no tienes otras rentas del ahorro. La rentabilidad no está garantizada y puede ser negativa. No es una recomendación de inversión.
+</footer>
+<script>
+  const EJEMPLO = { capital: 1000, rent: 2.23, frec: "4", tae: 3.5, meta: 1000, imp: true };
+  const VACIO = { capital: "", rent: "", frec: "4", tae: "", meta: "", imp: true };
+  const CLAVE = "calc-dividendos-v1";
+  const TRAMOS = [[6000, .19], [50000, .21], [200000, .23], [300000, .27], [Infinity, .30]];
+  const $ = id => document.getElementById(id);
+  const eur = (n, dec = 2) => isFinite(n) ? n.toLocaleString("es-ES", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + " €" : "—";
+  const NOMBRES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+
+  function impuesto(base) {
+    let total = 0, previo = 0;
+    for (const [tope, tipo] of TRAMOS) {
+      if (base > previo) total += (Math.min(base, tope) - previo) * tipo;
+      previo = tope;
+    }
+    return total;
+  }
+  const neto = (bruto, conImp) => conImp ? bruto - impuesto(bruto) : bruto;
+
+  function capitalNecesario(metaMes, rent, conImp) {
+    if (!(metaMes > 0) || !(rent > 0)) return NaN;
+    let bajo = 0, alto = 1e10;
+    for (let i = 0; i < 200; i++) {
+      const medio = (bajo + alto) / 2;
+      if (neto(medio * rent, conImp) < metaMes * 12) bajo = medio; else alto = medio;
+    }
+    return alto;
+  }
+
+  function leer() {
+    return { capital: parseFloat($("capital").value), rent: parseFloat($("rent").value) / 100,
+      frec: parseInt($("frec").value, 10), tae: parseFloat($("tae").value) / 100,
+      meta: parseFloat($("meta").value), imp: $("imp").checked };
+  }
+  function poner(v) {
+    $("capital").value = v.capital; $("rent").value = v.rent; $("frec").value = v.frec;
+    $("tae").value = v.tae; $("meta").value = v.meta; $("imp").checked = v.imp;
+  }
+
+  function calcular() {
+    const d = leer();
+    const divBruto = d.capital * d.rent;
+    const divNeto = neto(divBruto, d.imp);
+    const depBruto = d.capital * d.tae;
+    const depNeto = neto(depBruto, d.imp);
+    const periodo = { 12: "cada mes", 4: "cada 3 meses", 2: "cada 6 meses", 1: "una vez al año" }[d.frec];
+
+    $("txtCobro").textContent = "Cobrarías " + periodo + " (bruto)";
+    $("cobro").textContent = eur(divBruto / d.frec);
+    $("txtCobroNeto").textContent = d.imp && isFinite(divNeto) ? "Después de impuestos: " + eur(divNeto / d.frec) + " por cobro" : "";
+
+    const paso = 12 / d.frec;
+    $("cal").innerHTML = NOMBRES.map((m, i) => {
+      const cobra = (i + 1) % paso === 0;
+      return '<div class="mes' + (cobra ? ' cobra' : '') + '">' + m + (cobra && isFinite(divBruto) ? "<br>" + eur(divBruto / d.frec) : "") + "</div>";
+    }).join("");
+
+    $("divAnual").textContent = eur(divBruto);
+    $("depAnual").textContent = eur(depBruto);
+    $("divNeto").textContent = d.imp && isFinite(divNeto) ? "Neto: " + eur(divNeto) : "Bruto";
+    $("depNeto").textContent = d.imp && isFinite(depNeto) ? "Neto: " + eur(depNeto) : "Bruto";
+    const dif = divNeto - depNeto;
+    $("veredicto").innerHTML = !isFinite(dif) ? "" : Math.abs(dif) < 0.005 ? "Cobrarías lo mismo con los dos."
+      : dif > 0 ? 'Con estos números, los dividendos pagan <b class="oro">' + eur(dif) + "</b> más al año… pero sin ninguna garantía."
+      : 'Con estos números, el depósito paga <b class="verde">' + eur(-dif) + "</b> más al año, y además está garantizado.";
+
+    const necesario = capitalNecesario(d.meta, d.rent, d.imp);
+    $("txtMeta").textContent = "Para cobrar " + (isFinite(d.meta) ? eur(d.meta, 0) : "tu meta") + " al mes" + (d.imp ? " netos" : "") + " necesitarías invertir";
+    $("necesario").textContent = eur(necesario, 0);
+    const pct = isFinite(necesario) && d.capital > 0 ? Math.min(100, d.capital / necesario * 100) : 0;
+    $("progreso").style.width = pct + "%";
+    $("txtProgreso").textContent = isFinite(necesario) ? "Con tu dinero llevas un " + pct.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " % del camino (si la rentabilidad no cambia, y puede cambiar)." : "";
+
+    try { localStorage.setItem(CLAVE, JSON.stringify({ capital: $("capital").value, rent: $("rent").value,
+      frec: $("frec").value, tae: $("tae").value, meta: $("meta").value, imp: $("imp").checked })); } catch (e) {}
+  }
+
+  let guardado = null;
+  try { guardado = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) {}
+  poner(guardado || EJEMPLO);
+  document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", calcular));
+  $("ejemplo").addEventListener("click", () => { poner(EJEMPLO); calcular(); });
+  $("borrar").addEventListener("click", () => { poner(VACIO); calcular(); });
+  calcular();
+</script>
+</body>
+</html>
