@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de dejar tu dinero en una plataforma · VELTRIX</title>
+<meta name="description" content="Lista gratuita de 5 preguntas antes de dejar tu dinero o tus criptomonedas en una plataforma, y calculadora de lo que recibieron los clientes de FTX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#f7f4ee;--carta:#fff;--texto:#1a1033;--suave:#5b5670;--borde:#e4dfd3;--oro:#F5B700;--verde:#15803d;--rojo:#C62828;--marca:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--fondo:#120d1f;--carta:#1d1630;--texto:#f4f1fb;--suave:#b3abc8;--borde:#2f2747;--verde:#22C55E;--rojo:#FF6B6B;--marca:#3a2a10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Nunito Sans',system-ui,sans-serif;font-size:17px;line-height:1.5}
+header{background:linear-gradient(135deg,#241450,#4b1d6e 55%,#c2410c);color:#fff;padding:28px 20px 34px;text-align:center}
+header small{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:2px;opacity:.85;font-size:12px}
+h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;margin:8px 0 6px;line-height:1.15}
+header p{margin:0 auto;max-width:520px;opacity:.92}
+main{max-width:620px;margin:-18px auto 0;padding:0 14px 40px}
+.carta{background:var(--carta);border:1px solid var(--borde);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(26,16,51,.08)}
+h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;margin:0 0 10px}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+button{font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;border-radius:999px;padding:10px 16px;border:2px solid var(--texto);background:transparent;color:var(--texto);cursor:pointer}
+button.prim{background:var(--oro);border-color:var(--oro);color:#1a1033}
+label.senal{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2px solid var(--borde);border-radius:16px;margin-bottom:10px;cursor:pointer}
+label.senal input{width:26px;height:26px;margin-top:2px;accent-color:var(--rojo);flex:none}
+label.senal b{font-family:Montserrat,sans-serif;font-weight:800;display:block}
+label.senal span{color:var(--suave);font-size:15px}
+label.senal.on{border-color:var(--rojo);background:color-mix(in srgb,var(--rojo) 8%,transparent)}
+#resultado{border-radius:16px;padding:16px;font-weight:700}
+#resultado .grande{font-family:Montserrat,sans-serif;font-weight:900;font-size:26px;display:block;margin-bottom:4px}
+.r0{background:color-mix(in srgb,var(--verde) 12%,transparent);border:2px solid var(--verde)}
+.r1{background:color-mix(in srgb,var(--rojo) 12%,transparent);border:2px solid var(--rojo)}
+ol{padding-left:22px;margin:0}
+ol li{margin-bottom:8px}
+a{color:inherit;font-weight:700}
+.caso{background:var(--marca);border-radius:14px;padding:12px 14px;margin-top:10px}
+.cifra{font-family:Montserrat,sans-serif;font-weight:900;color:var(--rojo)}
+footer{font-size:13px;color:var(--suave);text-align:center;max-width:620px;margin:0 auto;padding:0 16px 30px}
+
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.calc label{font-weight:700;font-size:15px;color:var(--suave)}
+.calc input{width:100%;font:800 20px Montserrat,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--borde);background:var(--fondo);color:var(--texto)}
+.res2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res2 div{border-radius:14px;padding:12px;border:2px solid var(--borde)}
+.res2 b{display:block;font-family:Montserrat,sans-serif;font-weight:900;font-size:24px}
+.v{color:var(--verde)} .o{color:#b07a00} .r{color:var(--rojo)}
+@media (prefers-color-scheme:dark){.o{color:var(--oro)}}
+</style>
+</head>
+<body>
+<header>
+  <small>VELTRIX · LISTA GRATIS</small>
+  <h1>Antes de dejar tu dinero<br>en una plataforma</h1>
+  <p>5 preguntas para hacerte antes de guardar dinero o criptomonedas en una app. Marca las que puedas responder con un «sí».</p>
+</header>
+<main>
+  <section class="carta">
+    <h2>¿Puedes decir «sí» a estas 5?</h2>
+    <div class="botones"><button id="limpiar" type="button">Empezar de cero</button></div>
+    <div id="lista"></div>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+
+  <section class="carta">
+    <h2>Dónde comprobarlo</h2>
+    <ol>
+      <li>Busca el <b>nombre exacto de la empresa</b> que te da el servicio (no solo el de la app).</li>
+      <li>En la <a href="https://www.cnmv.es/portal/mica/regulacion-criptoactivos?lang=es" target="_blank" rel="noopener">página de la CNMV sobre criptoactivos (MiCA)</a>: desde el 1 de julio de 2026 solo pueden operar en España los proveedores autorizados por la CNMV u otra autoridad europea.</li>
+      <li>Mira también si la CNMV tiene una <b>advertencia</b> sobre esa empresa (lista de entidades no autorizadas, los «chiringuitos») en <a href="https://www.cnmv.es" target="_blank" rel="noopener">cnmv.es</a>.</li>
+      <li>¿Dudas? Atención al inversor de la CNMV: <b>900 535 015</b>.</li>
+    </ol>
+  </section>
+
+  <section class="carta">
+    <h2>El caso del vídeo: ¿cuánto te devolvieron?</h2>
+    <p>En la quiebra de FTX, a los clientes se les devuelve en <b>dólares</b>, con las criptomonedas valoradas al precio del día de la quiebra (11-11-2022), más un extra.</p>
+    <div class="botones"><button class="prim" id="ejemplo" type="button">Ejemplo del vídeo</button></div>
+    <div class="calc">
+      <div><label for="btc">Bitcoins que tenías</label><input id="btc" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div><label for="precio">Precio del bitcoin después ($)</label><input id="precio" type="number" min="0" step="1000" inputmode="decimal"></div>
+    </div>
+    <div class="res2">
+      <div>Te devuelven (aprox.)<b class="v" id="devuelto">—</b></div>
+      <div>Lo que valdría tu bitcoin<b class="o" id="valdria">—</b></div>
+    </div>
+    <div class="caso" id="dif"></div>
+    <p style="font-size:14px;color:var(--suave)">Cálculo: bitcoins × 16.871,63 $ (precio de la tabla aprobada por el tribunal de quiebras) × 119 % (lo anunciado para el 98 % de los clientes por número, tras confirmarse el plan; es aproximado). El bitcoin superó los 100.000 $ el 05-12-2024; los primeros pagos empezaron el 18-02-2025.</p>
+    <p style="font-size:14px;color:var(--suave)">Fuentes: Fiscalía del Distrito Sur de Nueva York (28-03-2024: 25 años de prisión; más de 8.000 millones robados a clientes); tribunal de quiebras de Delaware, caso 22-11068 (tabla de conversión, D.I. 7090, y declaración informativa, D.I. 15521); FTX (07-10-2024 y 18-02-2025); Reuters (05-12-2024); CNMV (MiCA).</p>
+  </section>
+
+  <p style="text-align:center"><a href="../../">← Más recursos gratis de VELTRIX</a></p>
+</main>
+<footer>
+  Herramienta educativa. Cálculo sin comisiones ni impuestos. La rentabilidad no está garantizada y puede ser negativa. No es una recomendación de inversión.
+  Las criptomonedas pueden perder todo su valor. Esta lista no sustituye a la comprobación en la CNMV.
+</footer>
+<script>
+const PREGUNTAS = [
+  ["¿Está autorizada?", "Por la CNMV o por otra autoridad europea (ley MiCA). Si no lo está, no puede operar en España."],
+  ["¿Sabes qué empresa guarda tu dinero de verdad?", "El nombre legal de quien presta el servicio, no solo el de la app."],
+  ["¿Separa tu dinero del suyo?", "Las reglas europeas obligan a guardar los fondos de los clientes aparte. En FTX, el dinero de los clientes acabó en otra empresa del dueño."],
+  ["¿Sabes cómo sacarlo y cuánto cuesta?", "Plazos, comisiones y límites para retirar, por escrito."],
+  ["¿Está libre de advertencias de la CNMV?", "Que no aparezca en la lista de entidades no autorizadas."]
+];
+const CLAVE = "veltrix-antes-plataforma";
+const PRECIO_QUIEBRA = 16871.63, EXTRA = 1.19;
+const lista = document.getElementById("lista"), res = document.getElementById("resultado");
+const btc = document.getElementById("btc"), precio = document.getElementById("precio");
+let estado = { si: [], btc: "", precio: "" };
+try { estado = Object.assign(estado, JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch (e) {}
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
+const usd = (n) => n.toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " $";
+
+function pintar() {
+  lista.innerHTML = "";
+  PREGUNTAS.forEach(([titulo, texto], i) => {
+    const l = document.createElement("label");
+    const on = estado.si.includes(i);
+    l.className = "senal" + (on ? " on" : "");
+    l.style.borderColor = on ? "var(--verde)" : "";
+    l.innerHTML = `<input type="checkbox" ${on ? "checked" : ""} style="accent-color:var(--verde)"><div><b>${i + 1}. ${titulo}</b><span>${texto}</span></div>`;
+    l.querySelector("input").addEventListener("change", (ev) => {
+      estado.si = ev.target.checked ? [...new Set([...estado.si, i])] : estado.si.filter((x) => x !== i);
+      guardar(); pintar();
+    });
+    lista.appendChild(l);
+  });
+  const n = estado.si.length;
+  res.className = n === 5 ? "r0" : "r1";
+  res.innerHTML = n === 5
+    ? `<span class="grande">5 de 5</span>Bien. Aun así, no dejes más de lo que puedas permitirte perder.`
+    : `<span class="grande">${n} de 5</span>Te faltan ${5 - n} respuesta${5 - n === 1 ? "" : "s"}. Antes de dejar tu dinero, compruébalo en la CNMV.`;
+}
+function calcular() {
+  const b = parseFloat(String(btc.value).replace(",", ".")), p = parseFloat(String(precio.value).replace(",", "."));
+  estado.btc = btc.value; estado.precio = precio.value; guardar();
+  const d = document.getElementById("devuelto"), v = document.getElementById("valdria"), dif = document.getElementById("dif");
+  if (!(b > 0)) { d.textContent = v.textContent = "—"; dif.textContent = ""; return; }
+  const dev = b * PRECIO_QUIEBRA * EXTRA;
+  d.textContent = usd(dev);
+  if (!(p > 0)) { v.textContent = "—"; dif.textContent = ""; return; }
+  const val = b * p;
+  v.textContent = usd(val);
+  dif.innerHTML = val > dev
+    ? `Recuperas tu dinero, pero no tu bitcoin: te pierdes <span class="cifra">${usd(val - dev)}</span> de subida.`
+    : `Con ese precio, lo que te devuelven vale más que el bitcoin.`;
+}
+document.getElementById("ejemplo").onclick = () => { btc.value = 1; precio.value = 100000; calcular(); };
+document.getElementById("limpiar").onclick = () => { estado.si = []; guardar(); pintar(); };
+btc.oninput = precio.oninput = calcular;
+btc.value = estado.btc; precio.value = estado.precio;
+pintar(); calcular();
+</script>
+</body>
+</html>
