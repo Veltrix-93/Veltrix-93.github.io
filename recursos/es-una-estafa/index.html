@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Es una estafa? 5 señales · VELTRIX</title>
+<meta name="description" content="Lista gratuita para detectar una estafa de inversión antes de dar tu dinero: 5 señales de alarma y cómo comprobar una empresa en la CNMV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#f7f4ee;--carta:#fff;--texto:#1a1033;--suave:#5b5670;--borde:#e4dfd3;--oro:#F5B700;--verde:#15803d;--rojo:#C62828;--marca:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--fondo:#120d1f;--carta:#1d1630;--texto:#f4f1fb;--suave:#b3abc8;--borde:#2f2747;--verde:#22C55E;--rojo:#FF6B6B;--marca:#3a2a10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Nunito Sans',system-ui,sans-serif;font-size:17px;line-height:1.5}
+header{background:linear-gradient(135deg,#241450,#4b1d6e 55%,#c2410c);color:#fff;padding:28px 20px 34px;text-align:center}
+header small{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:2px;opacity:.85;font-size:12px}
+h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;margin:8px 0 6px;line-height:1.15}
+header p{margin:0 auto;max-width:520px;opacity:.92}
+main{max-width:620px;margin:-18px auto 0;padding:0 14px 40px}
+.carta{background:var(--carta);border:1px solid var(--borde);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(26,16,51,.08)}
+h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;margin:0 0 10px}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+button{font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;border-radius:999px;padding:10px 16px;border:2px solid var(--texto);background:transparent;color:var(--texto);cursor:pointer}
+button.prim{background:var(--oro);border-color:var(--oro);color:#1a1033}
+label.senal{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2px solid var(--borde);border-radius:16px;margin-bottom:10px;cursor:pointer}
+label.senal input{width:26px;height:26px;margin-top:2px;accent-color:var(--rojo);flex:none}
+label.senal b{font-family:Montserrat,sans-serif;font-weight:800;display:block}
+label.senal span{color:var(--suave);font-size:15px}
+label.senal.on{border-color:var(--rojo);background:color-mix(in srgb,var(--rojo) 8%,transparent)}
+#resultado{border-radius:16px;padding:16px;font-weight:700}
+#resultado .grande{font-family:Montserrat,sans-serif;font-weight:900;font-size:26px;display:block;margin-bottom:4px}
+.r0{background:color-mix(in srgb,var(--verde) 12%,transparent);border:2px solid var(--verde)}
+.r1{background:color-mix(in srgb,var(--rojo) 12%,transparent);border:2px solid var(--rojo)}
+ol{padding-left:22px;margin:0}
+ol li{margin-bottom:8px}
+a{color:inherit;font-weight:700}
+.caso{background:var(--marca);border-radius:14px;padding:12px 14px;margin-top:10px}
+.cifra{font-family:Montserrat,sans-serif;font-weight:900;color:var(--rojo)}
+footer{font-size:13px;color:var(--suave);text-align:center;max-width:620px;margin:0 auto;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <small>VELTRIX · LISTA GRATIS</small>
+  <h1>¿Es una estafa?<br>5 señales</h1>
+  <p>Antes de dar tu dinero a alguien que te llama, marca lo que notes. Tarda un minuto.</p>
+</header>
+<main>
+  <section class="carta">
+    <h2>Marca lo que te está pasando</h2>
+    <div class="botones">
+      <button class="prim" id="ejemplo" type="button">Ejemplo del vídeo</button>
+      <button id="limpiar" type="button">Empezar de cero</button>
+    </div>
+    <div id="lista"></div>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+
+  <section class="carta">
+    <h2>Cómo comprobarlo en 2 minutos</h2>
+    <ol>
+      <li>Pide el <b>nombre exacto</b> de la empresa (y no aceptes «ya te lo mando luego»).</li>
+      <li>Búscala en el <a href="https://www.cnmv.es/portal/Consultas/BusquedaPorEntidad?tipoBusqueda=ESI" target="_blank" rel="noopener">buscador de entidades de la CNMV</a>. Si no aparece como autorizada, no le des dinero.</li>
+      <li>En la web de la CNMV (<a href="https://www.cnmv.es" target="_blank" rel="noopener">cnmv.es</a>) mira también si hay una <b>advertencia</b> sobre esa empresa.</li>
+      <li>¿Dudas? Llama gratis a la atención al inversor de la CNMV: <b>900 535 015</b>.</li>
+    </ol>
+  </section>
+
+  <section class="carta">
+    <h2>Lo que pasó en el caso del vídeo</h2>
+    <p>Stratton Oakmont vendía acciones baratas por teléfono, con prisa. Ellos ya tenían esas acciones: las compras de los clientes inflaban el precio y luego vendían las suyas (lo que se llama <i>pump and dump</i>).</p>
+    <div class="caso">
+      Un juez fijó <span class="cifra">110.362.993,87 $</span> para devolver a las víctimas. Hasta 2018, según el tribunal, se habían pagado <span class="cifra">12.843.845,19 $</span>: de media, <span class="cifra">11,6 $ de cada 100 $</span>.
+    </div>
+    <p><b>Ojo si ya caíste una vez:</b> la fiscalía avisó de que las listas de víctimas se compran y venden entre estafadores. Desconfía de quien te llame prometiendo «recuperar» lo que perdiste.</p>
+    <p style="font-size:14px;color:var(--suave)">Fuentes: orden del juez J. Gleeson (E.D.N.Y. 98-CR-859, 11-06-2014) y <i>United States v. Belfort</i>, 340 F. Supp. 3d 265 (E.D.N.Y., 30-11-2018). Señales: guías de la CNMV «Estafas y fraudes» y «Chiringuitos financieros».</p>
+  </section>
+
+  <p style="text-align:center"><a href="../../">← Más recursos gratis de VELTRIX</a></p>
+</main>
+<footer>
+  Herramienta educativa. Cálculo sin comisiones ni impuestos. La rentabilidad no está garantizada y puede ser negativa. No es una recomendación de inversión.
+  Esta lista no sustituye a la comprobación en la CNMV.
+</footer>
+<script>
+const SENALES = [
+  ["Te contactan sin que lo hayas pedido", "Llamada, mensaje, correo o redes sociales que no esperabas."],
+  ["No conoces la empresa (o no está en la CNMV)", "No sabes quién es o no aparece como entidad autorizada."],
+  ["Te meten prisa", "«Solo hoy», «quedan pocas plazas», presión para decidir ya."],
+  ["Te prometen ganar mucho y seguro", "«No se puede perder», «garantizado» o mucho más de lo normal."],
+  ["Usan la CNMV o te piden traer a más gente", "Dicen que la CNMV los avala o te piden captar a otros clientes."]
+];
+const EJEMPLO = [0, 1, 2]; // la llamada del vídeo: no la pediste, no conoces la empresa, prisa
+const CLAVE = "veltrix-es-estafa";
+const lista = document.getElementById("lista");
+const res = document.getElementById("resultado");
+let marcadas = [];
+try { marcadas = JSON.parse(localStorage.getItem(CLAVE) || "[]"); } catch (e) { marcadas = []; }
+
+function pintar() {
+  lista.innerHTML = "";
+  SENALES.forEach(([titulo, texto], i) => {
+    const l = document.createElement("label");
+    l.className = "senal" + (marcadas.includes(i) ? " on" : "");
+    l.innerHTML = `<input type="checkbox" ${marcadas.includes(i) ? "checked" : ""}><div><b>${i + 1}. ${titulo}</b><span>${texto}</span></div>`;
+    l.querySelector("input").addEventListener("change", (ev) => {
+      marcadas = ev.target.checked ? [...new Set([...marcadas, i])] : marcadas.filter((x) => x !== i);
+      guardar(); pintar();
+    });
+    lista.appendChild(l);
+  });
+  const n = marcadas.length;
+  if (n === 0) {
+    res.className = "r0";
+    res.innerHTML = `<span class="grande">0 de 5 señales</span>Bien, pero comprueba igualmente la empresa en la CNMV antes de dar dinero.`;
+  } else {
+    res.className = "r1";
+    res.innerHTML = `<span class="grande">${n} de 5 señales</span>${n >= 3 ? "Muchas señales de alarma." : "Hay señales de alarma."} No des dinero ni datos. Cuelga y comprueba la empresa en la CNMV.`;
+  }
+}
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(marcadas)); } catch (e) {} }
+document.getElementById("ejemplo").onclick = () => { marcadas = [...EJEMPLO]; guardar(); pintar(); };
+document.getElementById("limpiar").onclick = () => { marcadas = []; guardar(); pintar(); };
+pintar();
+</script>
+</body>
+</html>
