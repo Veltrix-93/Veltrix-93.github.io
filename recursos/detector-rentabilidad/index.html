@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector de rentabilidad sospechosa · VELTRIX</title>
+<meta name="description" content="Herramienta educativa gratuita: compara lo que te prometen con 98 años reales de bolsa y descubre si una rentabilidad es demasiado regular para ser verdad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#f7f4ee;--carta:#fff;--texto:#1a1033;--suave:#5b5670;--borde:#e4dfd3;--oro:#F5B700;--verde:#15803d;--rojo:#C62828;--marca:#fff4d6;--gris:#94a3b8}
+@media (prefers-color-scheme:dark){:root{--fondo:#120d1f;--carta:#1d1630;--texto:#f4f1fb;--suave:#b3abc8;--borde:#2f2747;--verde:#22C55E;--rojo:#FF6B6B;--marca:#3a2a10;--gris:#64748b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Nunito Sans',system-ui,sans-serif;font-size:17px;line-height:1.5}
+header{background:linear-gradient(135deg,#241450,#4b1d6e 55%,#c2410c);color:#fff;padding:28px 20px 34px;text-align:center}
+header small{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:2px;opacity:.85;font-size:12px}
+h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;margin:8px 0 6px;line-height:1.15}
+header p{margin:0 auto;max-width:520px;opacity:.92}
+main{max-width:620px;margin:-18px auto 0;padding:0 14px 40px}
+.carta{background:var(--carta);border:1px solid var(--borde);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(26,16,51,.08)}
+h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;margin:0 0 10px}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+button{font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;border-radius:999px;padding:10px 16px;border:2px solid var(--texto);background:transparent;color:var(--texto);cursor:pointer}
+button.prim{background:var(--oro);border-color:var(--oro);color:#1a1033}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.calc label{font-weight:700;font-size:15px;color:var(--suave);display:block;margin-bottom:4px}
+.calc input,.calc select{width:100%;font:800 19px Montserrat,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--borde);background:var(--fondo);color:var(--texto)}
+.ancho{grid-column:1/-1}
+#resultado{border-radius:16px;padding:16px;margin-top:6px}
+#resultado .grande{font-family:Montserrat,sans-serif;font-weight:900;font-size:28px;display:block;margin-bottom:6px}
+#resultado ul{margin:6px 0 0;padding-left:20px}
+#resultado li{margin-bottom:6px}
+.n0{background:color-mix(in srgb,var(--verde) 12%,transparent);border:2px solid var(--verde)}
+.n1{background:color-mix(in srgb,var(--oro) 18%,transparent);border:2px solid var(--oro)}
+.n2{background:color-mix(in srgb,var(--rojo) 12%,transparent);border:2px solid var(--rojo)}
+.graf{display:flex;align-items:center;gap:1px;height:170px;margin:8px 0 4px;position:relative}
+.graf i{flex:1;display:block;border-radius:2px}
+.eje{display:flex;justify-content:space-between;font-size:12px;color:var(--suave)}
+.dato{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.dato div{border:2px solid var(--borde);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--suave)}
+.dato b{display:block;font-family:Montserrat,sans-serif;font-weight:900;font-size:22px;color:var(--texto)}
+.caso{background:var(--marca);border-radius:14px;padding:12px 14px;margin-top:10px}
+ol{padding-left:22px;margin:0} ol li{margin-bottom:8px}
+a{color:inherit;font-weight:700}
+.pie{font-size:14px;color:var(--suave)}
+footer{font-size:13px;color:var(--suave);text-align:center;max-width:620px;margin:0 auto;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <small>VELTRIX · HERRAMIENTA GRATIS</small>
+  <h1>Detector de rentabilidad<br>sospechosa</h1>
+  <p>¿Te prometen ganar mucho y no perder nunca? Compáralo con 98 años reales de bolsa.</p>
+</header>
+<main>
+  <section class="carta">
+    <h2>¿Qué te prometen?</h2>
+    <div class="botones"><button class="prim" id="ejemplo" type="button">Ejemplo del vídeo</button><button id="limpiar" type="button">Empezar de cero</button></div>
+    <div class="calc">
+      <div><label for="renta">Rentabilidad al año (%)</label><input id="renta" type="number" step="0.5" inputmode="decimal" placeholder="p. ej. 12"></div>
+      <div><label for="racha">Años seguidos sin perder</label><input id="racha" type="number" min="0" step="1" inputmode="numeric" placeholder="p. ej. 15"></div>
+      <div class="ancho"><label for="garantia">¿Te dicen que está garantizada o que «no tiene riesgo»?</label>
+        <select id="garantia"><option value="">Elige…</option><option value="si">Sí</option><option value="no">No</option></select></div>
+      <div class="ancho"><label for="cnmv">¿Quien lo vende está registrado en la CNMV (o en otro supervisor europeo)?</label>
+        <select id="cnmv"><option value="">Elige…</option><option value="si">Sí, lo he comprobado</option><option value="nose">No lo sé</option><option value="no">No</option></select></div>
+    </div>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+
+  <section class="carta">
+    <h2>Así es la bolsa de verdad</h2>
+    <p>Rentabilidad de cada año del índice S&amp;P 500 de EE. UU. (con dividendos), de 1928 a 2025. En rojo, los años en pérdidas.</p>
+    <div class="graf" id="graf" role="img" aria-label="Gráfica de barras: 98 años del S&P 500, 26 de ellos en pérdidas"></div>
+    <div class="eje"><span>1928</span><span>2025</span></div>
+    <div class="dato">
+      <div>Años en pérdidas<b id="dNeg">—</b></div>
+      <div>Racha más larga sin perder<b id="dRacha">—</b></div>
+      <div>Peor año<b id="dPeor">—</b></div>
+    </div>
+    <div class="caso">Los años malos son <b>normales</b>: más o menos uno de cada cuatro. Lo raro es lo contrario: algo que <b>sube siempre, también en las crisis</b>. Según el tribunal de apelación de EE. UU. (2011), los extractos de Madoff seguían una línea «estable y hacia arriba en los buenos y en los malos tiempos».</div>
+  </section>
+
+  <section class="carta">
+    <h2>Dónde comprobarlo</h2>
+    <ol>
+      <li>Busca el <b>nombre exacto de la empresa</b> en el buscador de entidades de <a href="https://www.cnmv.es" target="_blank" rel="noopener">cnmv.es</a>.</li>
+      <li>Mira si la CNMV tiene una <b>advertencia</b> sobre ella (entidades no autorizadas o «chiringuitos»).</li>
+      <li>Pide por escrito <b>dónde está tu dinero</b> (quién lo custodia) y un extracto de esa otra entidad.</li>
+      <li>¿Dudas? Atención al inversor de la CNMV: <b>900 535 015</b>.</li>
+    </ol>
+  </section>
+
+  <section class="carta">
+    <p class="pie"><b>Cómo funciona:</b> la herramienta compara los años seguidos sin perder con la racha más larga del S&amp;P 500 entre 1928 y 2025 (9 años: 1991-1999 y 2009-2017) y cuenta otras señales de alarma que recogen las guías de la CNMV (rentabilidad garantizada o «sin riesgo», entidad no registrada). Es una comparación orientativa: un producto sin años malos (como un depósito) puede ser normal si su rentabilidad es baja.</p>
+    <p class="pie"><b>Fuentes:</b> A. Damodaran, NYU Stern, «Historical Returns on Stocks, Bonds and Bills» (S&amp;P 500 con dividendos, 1928-2025, actualizado en enero de 2026). Tribunal de Apelación del Segundo Circuito de EE. UU., 16-08-2011 (caso Madoff, «net equity»). CNMV, guía «Estafas y fraudes» y buscador de entidades.</p>
+  </section>
+</main>
+<footer>
+  Herramienta educativa. Cálculo sin comisiones ni impuestos. La rentabilidad no está garantizada y puede ser negativa. Rentabilidades pasadas no garantizan rentabilidades futuras. No es una recomendación de inversión.<br><a href="../../">← Biblioteca gratuita VELTRIX</a>
+</footer>
+<script>
+const SP = [43.81, -8.3, -25.12, -43.84, -8.64, 49.98, -1.19, 46.74, 31.94, -35.34, 29.28, -1.1, -10.67, -12.77, 19.17, 25.06, 19.03, 35.82, -8.43, 5.2, 5.7, 18.3, 30.81, 23.68, 18.15, -1.21, 52.56, 32.6, 7.44, -10.46, 43.72, 12.06, 0.34, 26.64, -8.81, 22.61, 16.42, 12.4, -9.97, 23.8, 10.81, -8.24, 3.56, 14.22, 18.76, -14.31, -25.9, 37.0, 23.83, -6.98, 6.51, 18.52, 31.74, -4.7, 20.42, 22.34, 6.15, 31.24, 18.49, 5.81, 16.54, 31.48, -3.06, 30.23, 7.49, 9.97, 1.33, 37.2, 22.68, 33.1, 28.34, 20.89, -9.03, -11.85, -21.97, 28.36, 10.74, 4.83, 15.61, 5.48, -36.55, 25.94, 14.82, 2.1, 15.89, 32.15, 13.52, 1.38, 11.77, 21.61, -4.23, 31.21, 18.02, 28.47, -18.04, 26.06, 24.88, 17.78];
+const INICIO = 1928;
+const $ = (id) => document.getElementById(id);
+const fmt = (x, d = 1) => x.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// Rachas reales sin años negativos
+const rachas = [];
+let cur = 0;
+SP.forEach((r, i) => { if (r >= 0) cur++; else { if (cur) rachas.push(cur); cur = 0; } });
+if (cur) rachas.push(cur);
+const RECORD = Math.max(...rachas);
+const NEG = SP.filter((r) => r < 0).length;
+const PEOR = Math.min(...SP);
+const MEDIA = SP.reduce((a, b) => a + b, 0) / SP.length;
+
+function grafica() {
+  const g = $('graf');
+  const max = Math.max(...SP.map(Math.abs));
+  g.innerHTML = SP.map((r, i) => {
+    const h = Math.abs(r) / max * 50;
+    const c = r < 0 ? 'var(--rojo)' : 'var(--gris)';
+    const a = r >= 0 ? 50 - h : 50, b = r >= 0 ? 50 : 50 + h;
+    return '<i title="' + (INICIO + i) + ': ' + fmt(r) + ' %" style="align-self:stretch;background:linear-gradient(to bottom,transparent ' + a + '%,' + c + ' ' + a + '%,' + c + ' ' + b + '%,transparent ' + b + '%)"></i>';
+  }).join('');
+  $('dNeg').textContent = NEG + ' de ' + SP.length;
+  $('dRacha').textContent = RECORD + ' años';
+  $('dPeor').textContent = fmt(PEOR) + ' %';
+}
+
+function evaluar() {
+  const renta = parseFloat($('renta').value);
+  const racha = parseInt($('racha').value, 10);
+  const gar = $('garantia').value;
+  const cnmv = $('cnmv').value;
+  guardar();
+  const res = $('resultado');
+  if (isNaN(renta) && isNaN(racha) && !gar && !cnmv) { res.className = ''; res.innerHTML = ''; return; }
+  const alarmas = [], dudas = [], bien = [];
+  if (!isNaN(racha)) {
+    const iguales = rachas.filter((x) => x >= racha).length;
+    if (racha > RECORD) alarmas.push('<b>' + racha + ' años seguidos sin perder</b> es más que la racha más larga de la bolsa de EE. UU. en 98 años (' + RECORD + ' años: 1991-1999 y 2009-2017).');
+    else if (racha >= 6) dudas.push('Rachas de ' + racha + ' años o más sin perder solo se han dado <b>' + iguales + ' ' + (iguales === 1 ? 'vez' : 'veces') + '</b> en 98 años de bolsa.');
+    else bien.push('Una racha de ' + racha + ' años sin perder ha pasado otras veces en la bolsa real.');
+  }
+  if (!isNaN(renta)) {
+    if (renta >= 8 && !isNaN(racha) && racha >= 5) alarmas.push('Ganar un <b>' + fmt(renta) + ' % al año</b> y no perder ningún año: en la bolsa real, la media fue un ' + fmt(MEDIA) + ' % al año, pero con años de hasta ' + fmt(PEOR) + ' %. Mucho y sin sustos no suelen ir juntos.');
+    else if (renta >= 15) dudas.push('Un <b>' + fmt(renta) + ' % al año</b> es más que la media histórica de la bolsa de EE. UU. (' + fmt(MEDIA) + ' %), que además tuvo años muy malos.');
+  }
+  if (gar === 'si') alarmas.push('Nadie puede <b>garantizar</b> una rentabilidad alta. La CNMV lo señala como una de las marcas típicas de las estafas.');
+  if (cnmv === 'no') alarmas.push('<b>No está registrado</b>: no le des tu dinero. Comprueba si la CNMV tiene una advertencia sobre esa empresa.');
+  if (cnmv === 'nose') dudas.push('Compruébalo antes de nada en el buscador de entidades de <b>cnmv.es</b>.');
+  if (cnmv === 'si') bien.push('Está registrado: bien. Aun así, pregunta quién guarda tu dinero.');
+  let n = alarmas.length ? 2 : dudas.length ? 1 : 0;
+  const titulo = ['Parece normal', 'Pide más información', 'ALARMA: demasiado bonito'][n];
+  res.className = 'n' + n;
+  res.innerHTML = '<span class="grande">' + ['🟢 ', '🟡 ', '🔴 '][n] + titulo + '</span><ul>' + [...alarmas, ...dudas, ...bien].map((x) => '<li>' + x + '</li>').join('') + '</ul>';
+}
+
+function guardar() {
+  try { localStorage.setItem('veltrix-detector', JSON.stringify({ renta: $('renta').value, racha: $('racha').value, garantia: $('garantia').value, cnmv: $('cnmv').value })); } catch (e) {}
+}
+function cargar() {
+  try { const v = JSON.parse(localStorage.getItem('veltrix-detector') || 'null'); if (v) for (const k in v) $(k).value = v[k]; } catch (e) {}
+}
+$('ejemplo').onclick = () => {
+  // El vídeo muestra un extracto ilustrativo de «+1 %» al mes (≈ 12,7 % al año) que sube recto de 1992 a 2008.
+  $('renta').value = 12.7; $('racha').value = 17; $('garantia').value = 'si'; $('cnmv').value = 'nose';
+  evaluar();
+};
+$('limpiar').onclick = () => { ['renta', 'racha', 'garantia', 'cnmv'].forEach((k) => $(k).value = ''); evaluar(); };
+['renta', 'racha', 'garantia', 'cnmv'].forEach((k) => $(k).addEventListener('input', evaluar));
+grafica(); cargar(); evaluar();
+</script>
+</body>
+</html>
