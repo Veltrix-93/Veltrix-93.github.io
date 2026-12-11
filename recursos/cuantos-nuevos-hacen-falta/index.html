@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuántos nuevos hacen falta para pagarte? · VELTRIX</title>
+<meta name="description" content="Calculadora educativa gratuita: si una inversión te paga con el dinero de los que llegan después, ¿cuántas personas nuevas necesita cada mes? El caso de Charles Ponzi (Boston, 1920).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#f7f4ee;--carta:#fff;--texto:#1a1033;--suave:#5b5670;--borde:#e4dfd3;--oro:#F5B700;--verde:#15803d;--rojo:#C62828;--marca:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--fondo:#120d1f;--carta:#1d1630;--texto:#f4f1fb;--suave:#b3abc8;--borde:#2f2747;--verde:#22C55E;--rojo:#FF6B6B;--marca:#3a2a10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Nunito Sans',system-ui,sans-serif;font-size:17px;line-height:1.5}
+header{background:linear-gradient(135deg,#241450,#4b1d6e 55%,#c2410c);color:#fff;padding:28px 20px 34px;text-align:center}
+header small{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:2px;opacity:.85;font-size:12px}
+h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;margin:8px 0 6px;line-height:1.15}
+header p{margin:0 auto;max-width:520px;opacity:.92}
+main{max-width:620px;margin:-18px auto 0;padding:0 14px 40px}
+.carta{background:var(--carta);border:1px solid var(--borde);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(26,16,51,.08)}
+h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;margin:0 0 10px}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+button{font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;border-radius:999px;padding:10px 16px;border:2px solid var(--texto);background:transparent;color:var(--texto);cursor:pointer}
+button.prim{background:var(--oro);border-color:var(--oro);color:#1a1033}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.calc label{font-weight:700;font-size:15px;color:var(--suave);display:block;margin-bottom:4px}
+.calc input{width:100%;font:800 19px Montserrat,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--borde);background:var(--fondo);color:var(--texto)}
+.ancho{grid-column:1/-1}
+.res{border-radius:16px;padding:16px;margin-top:6px;background:color-mix(in srgb,var(--rojo) 10%,transparent);border:2px solid var(--rojo)}
+.grande{font-family:Montserrat,sans-serif;font-weight:900;font-size:26px;display:block;margin-bottom:6px}
+.dato{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.dato div{border:2px solid var(--borde);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--suave)}
+.dato b{display:block;font-family:Montserrat,sans-serif;font-weight:900;font-size:20px;color:var(--texto)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--borde);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-family:Montserrat,sans-serif;font-size:13px;color:var(--suave)}
+td.rojo{color:var(--rojo);font-weight:800}
+.barra{height:10px;border-radius:6px;background:var(--rojo);min-width:2px}
+.caso{background:var(--marca);border-radius:14px;padding:12px 14px;margin-top:10px}
+ol{padding-left:22px;margin:0} ol li{margin-bottom:8px}
+a{color:inherit;font-weight:700}
+.pie{font-size:14px;color:var(--suave)}
+footer{font-size:13px;color:var(--suave);text-align:center;max-width:620px;margin:0 auto;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <small>VELTRIX · CALCULADORA GRATIS</small>
+  <h1>¿Cuántos nuevos hacen falta para pagarte?</h1>
+  <p>Si una «inversión» te paga con el dinero de los que llegan después, mira cuánta gente nueva necesita… y cuándo se queda sin gente.</p>
+</header>
+<main>
+  <section class="carta">
+    <h2>Lo que te prometen</h2>
+    <div class="botones"><button class="prim" id="ejemplo" type="button">Ejemplo del vídeo (Ponzi, 1920)</button><button id="cero" type="button">Empezar de cero</button></div>
+    <div class="calc">
+      <div><label for="ganancia">Ganancia prometida (%)</label><input id="ganancia" type="number" min="1" max="500" step="1" inputmode="decimal"></div>
+      <div><label for="dias">Cada cuántos días</label><input id="dias" type="number" min="1" max="3650" step="1" inputmode="numeric"></div>
+      <div><label for="inicio">Personas al empezar</label><input id="inicio" type="number" min="1" max="1000000" step="1" inputmode="numeric"></div>
+      <div><label for="ciudad">Gente que vive en tu ciudad</label><input id="ciudad" type="number" min="1000" step="1000" inputmode="numeric"></div>
+    </div>
+    <div class="res" id="res" aria-live="polite"></div>
+    <div class="dato">
+      <div>Nuevos en el último plazo<b id="d1">–</b></div>
+      <div>Se queda sin ciudad en<b id="d2">–</b></div>
+      <div>Sin gente en el mundo en<b id="d3">–</b></div>
+    </div>
+    <table id="tabla" aria-label="Personas nuevas que hacen falta en cada plazo"></table>
+  </section>
+
+  <section class="carta">
+    <h2>Cómo se calcula</h2>
+    <ol>
+      <li>Todo el mundo mete la <b>misma cantidad</b> y, al final de cada plazo, cobra lo prometido (por ejemplo, 100 $ → 150 $).</li>
+      <li>No hay negocio real: lo que cobras sale de <b>personas nuevas</b>. Para pagar 150 $ a cada uno hacen falta 1,5 personas nuevas por cada una que cobra.</li>
+      <li>Así que cada plazo hacen falta más nuevos que en el anterior: se multiplica por 1 + ganancia (×1,5 con un 50 %).</li>
+      <li>Si los que cobran vuelven a meter el dinero en vez de sacarlo, la cuenta solo se retrasa: la deuda crece igual.</li>
+    </ol>
+    <div class="caso"><b>El caso real.</b> Charles Ponzi prometía un 50 % en 45 días con unos cupones de Correos (Boston, 1920). Para pagar a todos hacían falta unos 160 millones de cupones; existían unos 27.000. En ocho meses juntó unos 15 millones de dólares; quienes no sacaron a tiempo recuperaron menos de 40 céntimos por dólar. Se hundió mucho antes de lo que dice la calculadora: en cuanto un periódico publicó la cuenta, todos quisieron sacar su dinero a la vez.</div>
+  </section>
+
+  <section class="carta">
+    <h2>Antes de meter tu dinero</h2>
+    <ol>
+      <li><b>¿De dónde sale la ganancia?</b> Si no te lo explican con algo que puedas comprobar, desconfía.</li>
+      <li><b>Mucho y en poco tiempo</b> («50 % en 45 días», «10 % al mes») es la señal más repetida en estos casos.</li>
+      <li><b>Te piden que traigas a otros</b> o te pagan por cada persona nueva: es justo lo que necesita una cuenta como esta.</li>
+      <li><b>Busca la empresa en la CNMV</b> (<a href="https://www.cnmv.es" target="_blank" rel="noopener">cnmv.es</a>): si no está registrada o tiene una advertencia, no sigas.</li>
+    </ol>
+    <p class="pie">Fuentes del caso: National Archives, «When Ponzi's Bubble Burst» (Prologue, 2010); Wikipedia, «Charles Ponzi»; EBSCO Research Starters; Investor.gov (SEC), «Ponzi scheme». Población de Boston en 1920: 748.060 habitantes (censo de EE. UU. de 1920). Población mundial usada: 8.100 millones.</p>
+  </section>
+  <p class="pie" style="text-align:center"><a href="../../">← Ver todos los recursos gratis</a></p>
+</main>
+<footer>Herramienta educativa. Cálculo simplificado, sin comisiones ni impuestos. Ninguna rentabilidad está garantizada y puede ser negativa. No es una recomendación de inversión.</footer>
+<script>
+const MUNDO = 8.1e9;
+const $ = (id) => document.getElementById(id);
+const campos = ["ganancia", "dias", "inicio", "ciudad"];
+const EJEMPLO = { ganancia: 50, dias: 45, inicio: 18, ciudad: 748060 };
+const CERO = { ganancia: 10, dias: 30, inicio: 10, ciudad: 100000 };
+const fmt = (n) => n >= 1e12 ? "más de un billón" : Math.round(n).toLocaleString("es-ES");
+const tiempo = (dias) => dias < 60 ? `${Math.round(dias)} días` : dias < 730 ? `${(dias / 30.4).toFixed(1).replace(".", ",")} meses` : `${(dias / 365).toFixed(1).replace(".", ",")} años`;
+
+/** Plazos hasta que los nuevos necesarios superan a una población. */
+function simular(g, inicio, limite) {
+  const f = 1 + g / 100;
+  let nuevos = inicio, total = inicio, k = 0;
+  const filas = [[0, inicio, inicio]];
+  while (total < limite && k < 400) {
+    k++;
+    nuevos = nuevos * f;
+    total += nuevos;
+    filas.push([k, nuevos, total]);
+  }
+  return { k, filas };
+}
+
+function calcular() {
+  const v = Object.fromEntries(campos.map((c) => [c, Number($(c).value)]));
+  if (!(v.ganancia > 0 && v.dias > 0 && v.inicio >= 1 && v.ciudad >= 1000)) { $("res").textContent = "Escribe números mayores que cero."; return; }
+  try { localStorage.setItem("veltrix-ponzi", JSON.stringify(v)); } catch (e) {}
+  const ciudad = simular(v.ganancia, v.inicio, v.ciudad);
+  const mundo = simular(v.ganancia, v.inicio, MUNDO);
+  const ult = ciudad.filas[ciudad.filas.length - 1];
+  $("res").innerHTML = `<span class="grande">En ${tiempo(ciudad.k * v.dias)} ya no queda nadie en tu ciudad para pagar al siguiente.</span>
+    Prometer un ${v.ganancia} % cada ${v.dias} días obliga a multiplicar por ${(1 + v.ganancia / 100).toLocaleString("es-ES")} la gente nueva en cada plazo. Empezando con ${fmt(v.inicio)} personas, en el plazo ${ciudad.k} ya harían falta ${fmt(ult[2])} en total: más que los ${fmt(v.ciudad)} habitantes.`;
+  $("d1").textContent = fmt(ult[1]);
+  $("d2").textContent = tiempo(ciudad.k * v.dias);
+  $("d3").textContent = tiempo(mundo.k * v.dias);
+  const max = Math.log10(ult[2] + 1);
+  $("tabla").innerHTML = "<tr><th>Plazo</th><th>Cuándo</th><th>Nuevos ese plazo</th><th>Gente en total</th><th style='width:28%'></th></tr>" +
+    ciudad.filas.filter((r, i, a) => a.length <= 14 || i % Math.ceil(a.length / 12) === 0 || i === a.length - 1)
+      .map(([k, n, t]) => `<tr><td>${k}</td><td>${k === 0 ? "al empezar" : "día " + Math.round(k * v.dias)}</td><td>${fmt(n)}</td><td class="${t >= v.ciudad ? "rojo" : ""}">${fmt(t)}</td><td><div class="barra" style="width:${Math.max(2, (Math.log10(t + 1) / max) * 100)}%"></div></td></tr>`).join("");
+}
+
+function poner(v) { campos.forEach((c) => ($(c).value = v[c])); calcular(); }
+campos.forEach((c) => $(c).addEventListener("input", calcular));
+$("ejemplo").addEventListener("click", () => poner(EJEMPLO));
+$("cero").addEventListener("click", () => poner(CERO));
+let guardado = null;
+try { guardado = JSON.parse(localStorage.getItem("veltrix-ponzi") || "null"); } catch (e) {}
+poner(guardado && campos.every((c) => typeof guardado[c] === "number") ? guardado : EJEMPLO);
+</script>
+</body>
+</html>
