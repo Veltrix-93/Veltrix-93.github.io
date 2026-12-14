@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto valen tus 100 € en oro? · VELTRIX</title>
+<meta name="description" content="Herramienta educativa gratuita: elige el mes en que compraste oro y mira cuánto valen hoy tus euros, con precios reales mes a mes desde 2016.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#f7f4ee;--carta:#fff;--texto:#1a1033;--suave:#5b5670;--borde:#e4dfd3;--oro:#F5B700;--verde:#15803d;--rojo:#C62828;--marca:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--fondo:#120d1f;--carta:#1d1630;--texto:#f4f1fb;--suave:#b3abc8;--borde:#2f2747;--verde:#22C55E;--rojo:#FF6B6B;--marca:#3a2a10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Nunito Sans',system-ui,sans-serif;font-size:17px;line-height:1.5}
+header{background:linear-gradient(135deg,#241450,#4b1d6e 55%,#c2410c);color:#fff;padding:28px 20px 34px;text-align:center}
+header small{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:2px;opacity:.85;font-size:12px}
+h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;margin:8px 0 6px;line-height:1.15}
+header p{margin:0 auto;max-width:520px;opacity:.92}
+main{max-width:620px;margin:-18px auto 0;padding:0 14px 40px}
+.carta{background:var(--carta);border:1px solid var(--borde);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(26,16,51,.08)}
+h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;margin:0 0 10px}
+.botones{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;border-radius:999px;padding:9px 14px;border:2px solid var(--texto);background:transparent;color:var(--texto);cursor:pointer}
+button.prim{background:var(--oro);border-color:var(--oro);color:#1a1033}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.calc label{font-weight:700;font-size:15px;color:var(--suave);display:block;margin-bottom:4px}
+.calc input,.calc select{width:100%;font:800 19px Montserrat,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--borde);background:var(--fondo);color:var(--texto)}
+.ancho{grid-column:1/-1}
+.ayuda{font-size:13px;color:var(--suave);margin-top:3px}
+#resultado{border-radius:16px;padding:16px;margin-top:12px}
+#resultado .grande{font-family:Montserrat,sans-serif;font-weight:900;font-size:44px;display:block;line-height:1.1}
+#resultado ul{margin:8px 0 0;padding-left:20px}
+#resultado li{margin-bottom:6px}
+.gana{background:color-mix(in srgb,var(--verde) 12%,transparent);border:2px solid var(--verde)}
+.gana .grande{color:var(--verde)}
+.pierde{background:color-mix(in srgb,var(--rojo) 12%,transparent);border:2px solid var(--rojo)}
+.pierde .grande{color:var(--rojo)}
+.graf{display:flex;align-items:flex-end;gap:1px;height:180px;margin:10px 0 4px;position:relative;border-bottom:2px dashed var(--suave)}
+.graf i{flex:1;display:block;border-radius:2px 2px 0 0;cursor:pointer;min-width:1px}
+.graf i.sel{outline:3px solid var(--oro)}
+.linea{position:absolute;left:0;right:0;border-top:2px dashed var(--texto);opacity:.6;pointer-events:none}
+.linea span{position:absolute;right:0;top:-20px;font-size:12px;font-weight:700}
+.eje{display:flex;justify-content:space-between;font-size:12px;color:var(--suave)}
+.caso{background:var(--marca);border-radius:14px;padding:12px 14px;margin-top:10px}
+input[type=range]{width:100%;accent-color:var(--oro)}
+a{color:inherit;font-weight:700}
+.pie{font-size:14px;color:var(--suave)}
+footer{font-size:13px;color:var(--suave);text-align:center;max-width:620px;margin:0 auto;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <small>VELTRIX · HERRAMIENTA GRATIS</small>
+  <h1>¿Cuánto valen tus<br>100 € en oro?</h1>
+  <p>Elige el mes en que compraste y mira cuánto valdrían hoy. Con precios reales mes a mes desde 2016.</p>
+</header>
+<main>
+  <section class="carta">
+    <h2>Tu compra</h2>
+    <div class="botones">
+      <button class="prim" type="button" data-ej="2025-01">Ejemplo del vídeo: ene 2025</button>
+      <button class="prim" type="button" data-ej="2026-01">Ene 2026</button>
+      <button class="prim" type="button" data-ej="record">El récord</button>
+    </div>
+    <div class="calc">
+      <div><label for="euros">¿Cuánto metiste? (€)</label><input id="euros" type="number" min="1" step="1" value="100" inputmode="numeric"></div>
+      <div><label for="mes">¿Cuándo compraste?</label><select id="mes"></select></div>
+      <div class="ancho"><label for="hoy">Precio de una onza hoy (€)</label><input id="hoy" type="number" min="1" step="0.01"><div class="ayuda" id="ayudaHoy"></div></div>
+      <div class="ancho"><label for="desc">Si lo vendes en una tienda, te descuentan: <b id="descTxt">0 %</b></label>
+        <input id="desc" type="range" min="0" max="15" step="0.5" value="0">
+        <div class="ayuda">En la prueba de la OCU, las tiendas descontaban entre un 5,1 % y un 11 % al comprarte un lingote. En bolsa no hay este descuento, pero hay comisiones.</div></div>
+    </div>
+    <div id="resultado"></div>
+  </section>
+
+  <section class="carta">
+    <h2>Lo que importa: el mes en que compras</h2>
+    <p class="pie" style="margin-top:0">Cada barra es un mes. Su altura: lo que valdrían hoy <b id="baseTxt">100 €</b> comprados ese mes. Verde: hoy valen más. Rojo: hoy valen menos. Toca una barra para elegir ese mes.</p>
+    <div class="graf" id="graf"></div>
+    <div class="eje" style="position:relative;height:18px"><span style="position:absolute;left:0">2016</span><span style="position:absolute;left:36.4%">2020</span><span style="position:absolute;left:72.7%">2024</span><span style="position:absolute;right:0">hoy</span></div>
+    <div class="caso"><b>Ojo:</b> que haya subido en el pasado no dice nada del futuro. Quien compró en enero de 1980 esperó 28 años para recuperar el precio en dólares.</div>
+  </section>
+
+  <section class="carta">
+    <h2>Antes de comprar oro, pregúntate</h2>
+    <ol>
+      <li><b>¿Puedo esperar años?</b> El oro puede pasar mucho tiempo por debajo de lo que pagaste.</li>
+      <li><b>¿Cuánto me cobran al comprar y al vender?</b> En monedas y lingotes pagas un extra al comprar y te descuentan al vender.</li>
+      <li><b>¿Qué tengo de verdad?</b> En bolsa no tienes el oro en la mano: tienes un producto que sigue su precio, con comisiones. Comprueba que esté registrado en la CNMV.</li>
+      <li><b>¿Es dinero que voy a necesitar pronto?</b> Si la respuesta es sí, el riesgo es mayor.</li>
+    </ol>
+  </section>
+
+  <p class="pie" style="text-align:center"><a href="../../">← Más herramientas gratis de VELTRIX</a></p>
+</main>
+<footer>
+  Precios: media mensual del precio diario del oro en euros por onza (bullion-rates.com), actualizado el <span id="fechaTxt"></span>. Récord: 4.436,08 €/onza el 28-01-2026, precio de referencia LBMA en euros (vía preciooro.com). Descuentos de tienda: OCU, prueba práctica de compra de lingotes.<br><br>
+  Herramienta educativa. Cálculo sin comisiones ni impuestos. La rentabilidad no está garantizada y puede ser negativa. No es una recomendación de inversión.
+</footer>
+<script>
+const D = {"hoy":3459.08,"fecha":"2026-12-11","record":{"fecha":"2026-01-28","precio":4436.08,"fuente":"LBMA (precio de referencia en euros), vía preciooro.com"},"meses":{"2016-01":1010.83,"2016-02":1082.11,"2016-03":1116.81,"2016-04":1094.09,"2016-05":1111.98,"2016-06":1136.04,"2016-07":1211.39,"2016-08":1194.97,"2016-09":1183.35,"2016-10":1148.1,"2016-11":1143.83,"2016-12":1091.76,"2017-01":1121.38,"2017-02":1160.31,"2017-03":1151.94,"2017-04":1186.35,"2017-05":1127.1,"2017-06":1121.98,"2017-07":1072.96,"2017-08":1086.56,"2017-09":1104.64,"2017-10":1089.81,"2017-11":1092.02,"2017-12":1070.19,"2018-01":1091.64,"2018-02":1079.12,"2018-03":1074.98,"2018-04":1087.72,"2018-05":1103.88,"2018-06":1096.75,"2018-07":1059.25,"2018-08":1040.59,"2018-09":1028.08,"2018-10":1058.57,"2018-11":1074.37,"2018-12":1100.82,"2019-01":1132.18,"2019-02":1162.53,"2019-03":1151.03,"2019-04":1144.56,"2019-05":1148.12,"2019-06":1206.17,"2019-07":1262.54,"2019-08":1350.11,"2019-09":1369.62,"2019-10":1353.04,"2019-11":1331.2,"2019-12":1333.21,"2020-01":1406.38,"2020-02":1464.41,"2020-03":1439.06,"2020-04":1549.93,"2020-05":1575.75,"2020-06":1542.08,"2020-07":1608.45,"2020-08":1665.86,"2020-09":1631.66,"2020-10":1614.87,"2020-11":1576.62,"2020-12":1528.06,"2021-01":1534.07,"2021-02":1495.12,"2021-03":1446.91,"2021-04":1469.66,"2021-05":1524.82,"2021-06":1521.53,"2021-07":1527.31,"2021-08":1518.09,"2021-09":1511.02,"2021-10":1531.59,"2021-11":1594.68,"2021-12":1585.93,"2022-01":1605.08,"2022-02":1640.11,"2022-03":1771.13,"2022-04":1793.62,"2022-05":1747.18,"2022-06":1739.03,"2022-07":1705.62,"2022-08":1741.9,"2022-09":1698.19,"2022-10":1693.18,"2022-11":1692.96,"2022-12":1697.2,"2023-01":1760.86,"2023-02":1731.4,"2023-03":1787.02,"2023-04":1824.68,"2023-05":1832.39,"2023-06":1789.42,"2023-07":1762.49,"2023-08":1758.0,"2023-09":1792.6,"2023-10":1813.88,"2023-11":1835.33,"2023-12":1863.84,"2024-01":1864.05,"2024-02":1876.72,"2024-03":1992.6,"2024-04":2176.24,"2024-05":2173.58,"2024-06":2162.29,"2024-07":2207.69,"2024-08":2241.37,"2024-09":2315.08,"2024-10":2469.94,"2024-11":2493.82,"2024-12":2520.98,"2025-01":2613.48,"2025-02":2779.29,"2025-03":2761.71,"2025-04":2874.4,"2025-05":2916.85,"2025-06":2908.0,"2025-07":2861.53,"2025-08":2891.34,"2025-09":3125.16,"2025-10":3486.85,"2025-11":3533.86,"2025-12":3684.78,"2026-01":4027.56,"2026-02":4245.38,"2026-03":4197.74,"2026-04":4035.28,"2026-05":3929.46,"2026-06":3672.92,"2026-07":3564.22,"2026-08":3806.24,"2026-09":3753.56,"2026-10":3664.0,"2026-11":3455.93,"2026-12":3443.65}};
+const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const claves = Object.keys(D.meses).sort();
+const $ = (id) => document.getElementById(id);
+const eur = (x, dec = 0) => x.toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + ' €';
+const nombre = (k) => { if (k === 'record') return 'el récord (28-01-2026)'; const [y, m] = k.split('-'); return MESES[+m - 1] + ' ' + y; };
+const precioCompra = (k) => k === 'record' ? D.record.precio : D.meses[k];
+
+// Selector de meses (más reciente arriba) + el récord
+const sel = $('mes');
+sel.add(new Option('El récord (28-01-2026)', 'record'));
+[...claves].reverse().forEach((k) => sel.add(new Option(nombre(k) + (k === claves[claves.length - 1] ? ' (mes en curso)' : ''), k)));
+
+function calcular(euros, k, hoy, desc) {
+  const onzas = euros / precioCompra(k);
+  const valor = onzas * hoy;
+  const neto = valor * (1 - desc / 100);
+  return { onzas, valor, neto, cambio: neto / euros - 1, recuperar: euros / neto - 1 };
+}
+
+let guardado = {};
+try { guardado = JSON.parse(localStorage.getItem('veltrix-oro-100') || '{}'); } catch (e) {}
+$('euros').value = guardado.euros || 100;
+sel.value = guardado.mes && (guardado.mes === 'record' || D.meses[guardado.mes]) ? guardado.mes : '2025-01';
+$('hoy').value = guardado.hoy || D.hoy;
+$('desc').value = guardado.desc || 0;
+$('fechaTxt').textContent = D.fecha.split('-').reverse().join('-');
+$('ayudaHoy').textContent = 'Cierre del ' + D.fecha.split('-').reverse().join('-') + ': ' + eur(D.hoy, 2) + '. Cámbialo por el precio del día si quieres.';
+
+function pintar() {
+  const euros = Math.max(1, +$('euros').value || 100);
+  const hoy = Math.max(1, +$('hoy').value || D.hoy);
+  const desc = +$('desc').value || 0;
+  const k = sel.value;
+  $('descTxt').textContent = String(desc).replace('.', ',') + ' %';
+  $('baseTxt').textContent = eur(euros);
+  try { localStorage.setItem('veltrix-oro-100', JSON.stringify({ euros, mes: k, hoy, desc })); } catch (e) {}
+  const r = calcular(euros, k, hoy, desc);
+  const gana = r.neto >= euros;
+  const pct = (x) => (x * 100).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' %';
+  const caja = $('resultado');
+  caja.className = gana ? 'gana' : 'pierde';
+  caja.innerHTML = `<span>Si metiste ${eur(euros)} en ${nombre(k)}, hoy tendrías…</span>
+    <span class="grande">≈ ${eur(r.neto)}</span>
+    <ul>
+      <li>${gana ? 'Ganancia' : 'Pérdida'}: <b>${gana ? '+' : '−'}${pct(Math.abs(r.cambio))}</b>${desc ? ' (ya con el descuento de la tienda)' : ''}.</li>
+      ${gana ? '' : `<li>Para volver a tus ${eur(euros)}, el oro tendría que subir <b>un ${pct(r.recuperar)}</b>.</li>`}
+      <li>Compraste unas <b>${r.onzas.toLocaleString('es-ES', { maximumFractionDigits: 4 })} onzas</b> (${(r.onzas * 31.1035).toLocaleString('es-ES', { maximumFractionDigits: 2 })} gramos) a ${eur(precioCompra(k))} la onza${k === 'record' ? '' : ' (precio medio de ese mes)'}.</li>
+    </ul>`;
+  // Gráfico
+  const g = $('graf');
+  const vals = claves.map((m) => euros * hoy / D.meses[m] * (1 - desc / 100));
+  const max = Math.max(...vals, euros) * 1.05;
+  g.innerHTML = vals.map((v, i) => `<i title="${nombre(claves[i])}: ${eur(v)}" data-k="${claves[i]}" class="${claves[i] === k ? 'sel' : ''}" style="height:${(v / max) * 100}%;background:${v >= euros ? 'var(--verde)' : 'var(--rojo)'}"></i>`).join('')
+    + `<div class="linea" style="bottom:${(euros / max) * 100}%"><span>${eur(euros)}</span></div>`;
+}
+$('graf').addEventListener('click', (e) => { const k = e.target.dataset && e.target.dataset.k; if (k) { sel.value = k; pintar(); } });
+document.querySelectorAll('[data-ej]').forEach((b) => b.addEventListener('click', () => {
+  $('euros').value = 100; $('hoy').value = D.hoy; $('desc').value = 0; sel.value = b.dataset.ej; pintar();
+}));
+['euros', 'mes', 'hoy', 'desc'].forEach((id) => $(id).addEventListener('input', pintar));
+pintar();
+</script>
+</body>
+</html>
