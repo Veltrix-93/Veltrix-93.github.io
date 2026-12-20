@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto te cuesta la comisión de tu fondo? · VELTRIX</title>
+<meta name="description" content="Simulador educativo gratuito: compara dos fondos que compran casi lo mismo pero cobran distinto (por ejemplo 0,2 % y 1,5 %) y mira cuánto dinero de menos acabas teniendo con 100 € al mes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#f7f4ee;--carta:#fff;--texto:#1a1033;--suave:#5b5670;--borde:#e4dfd3;--oro:#F5B700;--verde:#15803d;--rojo:#C62828;--marca:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--fondo:#120d1f;--carta:#1d1630;--texto:#f4f1fb;--suave:#b3abc8;--borde:#2f2747;--verde:#22C55E;--rojo:#FF6B6B;--marca:#3a2a10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Nunito Sans',system-ui,sans-serif;font-size:17px;line-height:1.5}
+header{background:linear-gradient(135deg,#241450,#4b1d6e 55%,#c2410c);color:#fff;padding:28px 20px 34px;text-align:center}
+header small{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:2px;opacity:.85;font-size:12px}
+h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;margin:8px 0 6px;line-height:1.15}
+header p{margin:0 auto;max-width:520px;opacity:.92}
+main{max-width:620px;margin:-18px auto 0;padding:0 14px 40px}
+.carta{background:var(--carta);border:1px solid var(--borde);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(26,16,51,.08)}
+h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;margin:0 0 10px}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+button{font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;border-radius:999px;padding:10px 16px;border:2px solid var(--texto);background:transparent;color:var(--texto);cursor:pointer}
+button.prim{background:var(--oro);border-color:var(--oro);color:#1a1033}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.calc label{font-weight:700;font-size:15px;color:var(--suave);display:block;margin-bottom:4px}
+.calc input{width:100%;font:800 19px Montserrat,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--borde);background:var(--fondo);color:var(--texto)}
+.calc .caro input{border-color:var(--rojo)} .calc .barato input{border-color:var(--verde)}
+.res{border-radius:16px;padding:16px;margin-top:6px;background:color-mix(in srgb,var(--rojo) 10%,transparent);border:2px solid var(--rojo)}
+.grande{font-family:Montserrat,sans-serif;font-weight:900;font-size:28px;display:block;margin-bottom:6px;color:var(--rojo)}
+.barras{margin-top:14px}
+.fila{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.fila .b{height:30px;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;font:800 14px Montserrat,sans-serif;color:#fff;white-space:nowrap;min-width:2px}
+.dato{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.dato div{border:2px solid var(--borde);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--suave)}
+.dato b{display:block;font-family:Montserrat,sans-serif;font-weight:900;font-size:19px;color:var(--texto)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--borde);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-family:Montserrat,sans-serif;font-size:13px;color:var(--suave)}
+td.rojo{color:var(--rojo);font-weight:800}
+.caso{background:var(--marca);border-radius:14px;padding:12px 14px;margin-top:10px}
+ol{padding-left:22px;margin:0} ol li{margin-bottom:8px}
+a{color:inherit;font-weight:700}
+.pie{font-size:14px;color:var(--suave)}
+footer{font-size:13px;color:var(--suave);text-align:center;max-width:620px;margin:0 auto;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <small>VELTRIX · SIMULADOR GRATIS</small>
+  <h1>¿Cuánto te cuesta la comisión de tu fondo?</h1>
+  <p>Dos fondos que compran casi lo mismo, pero uno cobra más cada año. Mira cuánto dinero de menos acabas teniendo.</p>
+</header>
+<main>
+  <section class="carta">
+    <h2>Tus números</h2>
+    <div class="botones"><button class="prim" id="ejemplo" type="button">Ejemplo del vídeo</button><button id="cero" type="button">Empezar de cero</button></div>
+    <div class="calc">
+      <div><label for="mensual">Metes cada mes (€)</label><input id="mensual" type="number" min="0" step="10" inputmode="decimal"></div>
+      <div><label for="inicial">Ya tienes ahora (€)</label><input id="inicial" type="number" min="0" step="100" inputmode="decimal"></div>
+      <div><label for="anios">Años</label><input id="anios" type="number" min="1" max="60" step="1" inputmode="numeric"></div>
+      <div><label for="bruta">Rentabilidad supuesta antes de comisiones (% al año)</label><input id="bruta" type="number" min="-10" max="20" step="0.1" inputmode="decimal"></div>
+      <div class="caro"><label for="caro">Comisión de tu fondo (%)</label><input id="caro" type="number" min="0" max="5" step="0.01" inputmode="decimal"></div>
+      <div class="barato"><label for="barato">Comisión del fondo con el que comparas (%)</label><input id="barato" type="number" min="0" max="5" step="0.01" inputmode="decimal"></div>
+    </div>
+    <p class="pie">La comisión de tu fondo es la línea <b>«gastos corrientes»</b> de su documento de datos fundamentales (el folleto corto) o de tu extracto.</p>
+    <div class="res" id="res" aria-live="polite"></div>
+    <div class="barras" id="barras"></div>
+    <div class="dato">
+      <div>Metiste en total<b id="d1">–</b></div>
+      <div>Comisiones que pagas de más<b id="d2">–</b></div>
+      <div>Comisión del último año<b id="d3">–</b></div>
+    </div>
+    <table id="tabla" aria-label="Lo que tendrías cada cinco años con cada fondo"></table>
+  </section>
+
+  <section class="carta">
+    <h2>Cómo se calcula</h2>
+    <ol>
+      <li>Cada mes metes la misma cantidad y el dinero crece con la rentabilidad que pongas <b>menos la comisión</b> de cada fondo.</li>
+      <li>La comisión (gastos corrientes) se cobra sobre <b>todo lo que tienes</b> en el fondo, ganes o pierdas, no solo sobre lo que ganas. Por eso crece cada año con tu dinero.</li>
+      <li>La diferencia final no son solo las comisiones: también es lo que ese dinero habría seguido ganando si se hubiera quedado invertido.</li>
+    </ol>
+    <div class="caso"><b>La apuesta del vídeo.</b> En 2007 Warren Buffett apostó un millón de dólares a que un fondo indexado al S&amp;P 500, que copia la bolsa y apenas cobra, ganaría en 10 años a cinco fondos de fondos que invertían en más de 200 fondos de gestores expertos. El indexado empezó perdiendo (2008: cada 100 $ se quedaron en 63) y tardó cuatro años en volver a 100. Al final, cada 100 $ eran 226 $ en el indexado y 136 $ de media en los de los expertos, que cobraban comisiones fijas de alrededor del 2,5 % al año. Fuente: carta de Berkshire Hathaway a sus accionistas de 2017.</div>
+  </section>
+
+  <section class="carta">
+    <h2>Antes de sacar conclusiones</h2>
+    <ol>
+      <li>Es un <b>ejemplo</b>: la bolsa no sube lo mismo todos los años y puede bajar. Con cualquiera de los dos fondos puedes perder dinero.</li>
+      <li>Compara fondos que inviertan en <b>lo mismo</b> (misma región, mismo tipo de activos). Una comisión baja no hace bueno un fondo que no encaja contigo.</li>
+      <li>Puede haber otros costes (custodia, compraventa) e impuestos que aquí no se cuentan.</li>
+    </ol>
+    <p class="pie">Más calculadoras gratis en <a href="../../">la biblioteca VELTRIX</a>.</p>
+  </section>
+</main>
+<footer>Herramienta educativa. Cálculo sin impuestos ni otros costes distintos de la comisión indicada. La rentabilidad no está garantizada y puede ser negativa. No es una recomendación de inversión ni de ningún producto.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const CAMPOS=['mensual','inicial','anios','bruta','caro','barato'];
+const EJEMPLO={mensual:100,inicial:0,anios:30,bruta:6,caro:1.5,barato:0.2};
+const eur=n=>Math.round(n).toLocaleString('es-ES')+' €';
+// Mismo cálculo que el vídeo: aportación a final de mes; crecimiento mensual con (1 + rentabilidad − comisión)^(1/12).
+function simular(v0,mensual,anios,bruta,com){
+  let v=v0,pagado=0,ultimo=0;const cada=[];
+  const fb=Math.pow(1+bruta,1/12),fn=Math.pow(1+bruta-com,1/12);
+  for(let m=1;m<=anios*12;m++){
+    const c=v*(fb-fn);pagado+=c;if(m>(anios-1)*12)ultimo+=c;
+    v=v*fn+mensual;
+    if(m%60===0||m===anios*12)cada.push([m/12,v]);
+  }
+  return {v,pagado,ultimo,cada};
+}
+function leer(){const o={};for(const k of CAMPOS){const x=parseFloat(($(k).value||'').replace(',','.'));o[k]=isNaN(x)?0:x;}return o;}
+function poner(o){for(const k of CAMPOS)$(k).value=o[k];calcular();}
+function calcular(){
+  const o=leer();
+  try{localStorage.setItem('veltrix-comision',JSON.stringify(o));}catch(e){}
+  const anios=Math.max(1,Math.min(60,Math.round(o.anios)));
+  const caro=simular(o.inicial,o.mensual,anios,o.bruta/100,o.caro/100);
+  const barato=simular(o.inicial,o.mensual,anios,o.bruta/100,o.barato/100);
+  const metido=o.inicial+o.mensual*12*anios;
+  const dif=barato.v-caro.v;
+  const pct=metido>0?Math.round(100*Math.abs(dif)/metido):0;
+  const dt=o.caro>=o.barato;
+  $('res').innerHTML='<span class="grande">'+(dt?eur(dif)+' menos':eur(-dif)+' más')+'</span>'+
+    (dt?'Con tu fondo ('+o.caro.toLocaleString('es-ES')+' %) acabas con <b>'+eur(caro.v)+'</b>; con el de '+o.barato.toLocaleString('es-ES')+' %, con <b>'+eur(barato.v)+'</b>. La diferencia es el '+pct+' % de todo lo que metiste.'
+       :'Tu fondo cobra menos que el que comparas: acabas con <b>'+eur(caro.v)+'</b> frente a <b>'+eur(barato.v)+'</b>.');
+  const max=Math.max(caro.v,barato.v,1);
+  $('barras').innerHTML=[['Comisión '+o.barato.toLocaleString('es-ES')+' %',barato.v,'var(--verde)'],['Comisión '+o.caro.toLocaleString('es-ES')+' %',caro.v,'var(--rojo)'],['Metiste',metido,'#8a8496']]
+    .map(([n,x,c])=>'<div class="fila"><span>'+n+'</span><div class="b" style="width:'+Math.max(2,100*x/max)+'%;background:'+c+'">'+eur(x)+'</div></div>').join('');
+  $('d1').textContent=eur(metido);
+  $('d2').textContent=eur(caro.pagado-barato.pagado);
+  $('d3').textContent=eur(caro.ultimo);
+  $('tabla').innerHTML='<tr><th>Año</th><th>'+o.barato.toLocaleString('es-ES')+' %</th><th>'+o.caro.toLocaleString('es-ES')+' %</th><th>Diferencia</th></tr>'+
+    barato.cada.map(([a,v],i)=>'<tr><td>'+a+'</td><td>'+eur(v)+'</td><td>'+eur(caro.cada[i][1])+'</td><td class="rojo">'+eur(v-caro.cada[i][1])+'</td></tr>').join('');
+}
+for(const k of CAMPOS)$(k).addEventListener('input',calcular);
+$('ejemplo').onclick=()=>poner(EJEMPLO);
+$('cero').onclick=()=>poner({mensual:0,inicial:0,anios:10,bruta:5,caro:1,barato:0.2});
+let guardado=null;try{guardado=JSON.parse(localStorage.getItem('veltrix-comision'));}catch(e){}
+poner(guardado&&typeof guardado==='object'?Object.assign({},EJEMPLO,guardado):EJEMPLO);
+</script>
+</body>
+</html>
