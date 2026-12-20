@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letras del Tesoro paso a paso · VELTRIX</title>
+<meta name="description" content="Guía educativa gratuita: cómo se compran las Letras del Tesoro en la web del Tesoro, con una lista de pasos que puedes marcar, las próximas fechas de subasta y una calculadora de cuánto te queda limpio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#f7f4ee;--carta:#fff;--texto:#1a1033;--suave:#5b5670;--borde:#e4dfd3;--oro:#F5B700;--verde:#15803d;--rojo:#C62828;--marca:#fff4d6;--azul:#1e3a8a}
+@media (prefers-color-scheme:dark){:root{--fondo:#120d1f;--carta:#1d1630;--texto:#f4f1fb;--suave:#b3abc8;--borde:#2f2747;--verde:#22C55E;--rojo:#FF6B6B;--marca:#3a2a10;--azul:#93c5fd}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Nunito Sans',system-ui,sans-serif;font-size:17px;line-height:1.5}
+header{background:linear-gradient(135deg,#0f1f4d,#1e3a8a 55%,#b45309);color:#fff;padding:28px 20px 34px;text-align:center}
+header small{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:2px;opacity:.85;font-size:12px}
+h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;margin:8px 0 6px;line-height:1.15}
+header p{margin:0 auto;max-width:520px;opacity:.92}
+main{max-width:620px;margin:-18px auto 0;padding:0 14px 40px}
+.carta{background:var(--carta);border:1px solid var(--borde);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(26,16,51,.08)}
+h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;margin:0 0 10px}
+.paso{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--borde)}
+.paso:last-child{border-bottom:0}
+.paso input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--verde)}
+.paso b{font-family:Montserrat,sans-serif;font-weight:800;display:block}
+.paso span{color:var(--suave);font-size:15px}
+.paso.hecho b{text-decoration:line-through;opacity:.6}
+.barra{height:12px;border-radius:99px;background:var(--borde);overflow:hidden;margin:6px 0 4px}
+.barra i{display:block;height:100%;background:var(--verde);width:0;transition:width .3s}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--borde);text-align:left}
+th{font-family:Montserrat,sans-serif;font-size:13px;color:var(--suave)}
+td.lim{color:var(--rojo);font-weight:800}
+.cuenta{font-family:Montserrat,sans-serif;font-weight:900;font-size:22px;color:var(--rojo);margin-top:10px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.calc label{font-weight:700;font-size:15px;color:var(--suave);display:block;margin-bottom:4px}
+.calc input,.calc select{width:100%;font:800 19px Montserrat,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--borde);background:var(--fondo);color:var(--texto)}
+.res{border-radius:16px;padding:16px;background:color-mix(in srgb,var(--verde) 10%,transparent);border:2px solid var(--verde)}
+.res .l{display:flex;justify-content:space-between;padding:3px 0}
+.res .menos{color:var(--rojo)}
+.grande{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;color:var(--verde);display:flex;justify-content:space-between;border-top:2px solid var(--borde);margin-top:8px;padding-top:8px}
+.nota{font-size:14px;color:var(--suave);margin-top:10px}
+.aviso{background:var(--marca);border-radius:14px;padding:12px 14px;margin-top:10px}
+ul{padding-left:22px;margin:0} li{margin-bottom:8px}
+a{color:inherit;font-weight:700}
+footer{font-size:13px;color:var(--suave);text-align:center;max-width:620px;margin:0 auto;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <small>VELTRIX · GUÍA GRATIS</small>
+  <h1>Letras del Tesoro paso a paso</h1>
+  <p>Cómo se compran en la web del Tesoro, cuándo y cuánto te queda limpio. Guárdala para el día que lo hagas.</p>
+</header>
+<main>
+  <section class="carta">
+    <h2>1. Tu lista de pasos</h2>
+    <div class="barra"><i id="progreso"></i></div>
+    <div class="nota" id="contador" style="margin:0 0 6px">0 de 5 pasos</div>
+    <div id="pasos"></div>
+    <p class="nota">Los pasos marcados se guardan en este móvil u ordenador.</p>
+  </section>
+
+  <section class="carta">
+    <h2>2. Próximas subastas</h2>
+    <table>
+      <thead><tr><th>Letras</th><th>Subasta</th><th>Pedir online hasta</th></tr></thead>
+      <tbody>
+        <tr><td>6 y 12 meses</td><td>12-01-2027</td><td class="lim">05-01-2027</td></tr>
+        <tr><td>3 y 9 meses</td><td>19-01-2027</td><td class="lim">12-01-2027</td></tr>
+      </tbody>
+    </table>
+    <div class="cuenta" id="faltan"></div>
+    <p class="nota">Fechas del calendario oficial del Tesoro Público, consultado el 20-12-2026. Compruébalas siempre en <a href="https://www.tesoro.es/deuda-publica/subastas/calendario" target="_blank" rel="noopener">tesoro.es</a> antes de pedir.</p>
+  </section>
+
+  <section class="carta">
+    <h2>3. ¿Cuánto te queda limpio?</h2>
+    <div class="calc">
+      <div><label for="importe">Tu dinero (múltiplos de 1.000 €)</label><input id="importe" type="number" min="1000" step="1000" value="1000" inputmode="numeric"></div>
+      <div><label for="plazo">Plazo</label>
+        <select id="plazo">
+          <option value="3">3 meses</option><option value="6">6 meses</option><option value="9">9 meses</option><option value="12" selected>12 meses</option>
+        </select></div>
+      <div><label for="precio">Precio de la subasta (% del nominal)</label><input id="precio" type="number" step="0.001" value="96.931"></div>
+      <div><label for="irpf">Hacienda (tu tramo del ahorro)</label>
+        <select id="irpf"><option value="19" selected>19 %</option><option value="21">21 %</option><option value="23">23 %</option><option value="27">27 %</option><option value="30">30 %</option></select></div>
+    </div>
+    <div class="res" id="res"></div>
+    <p class="nota">El precio se rellena solo con el precio medio de la última subasta de cada plazo (diciembre de 2026). En la petición «no competitiva» pagas el precio medio que salga en tu subasta, que puede ser otro.</p>
+  </section>
+
+  <section class="carta">
+    <h2>4. Lo que nadie te dice</h2>
+    <ul>
+      <li><b>Mínimo 1.000 €</b> y, por encima, de 1.000 en 1.000. Con 100 € no se puede.</li>
+      <li><b>Si lo necesitas antes</b>, no te lo devuelven: tienes que vender la Letra a lo que paguen ese día, y puede ser menos de lo que pagaste.</li>
+      <li><b>Comisión al cobrar</b>: el Banco de España cobra un 1,5 por mil (mínimo 0,90 €) por transferirte el dinero al vencimiento. Comprar y tener la cuenta es gratis.</li>
+      <li><b>Hacienda</b>: lo que ganas tributa como rendimiento del capital mobiliario (19 % hasta 6.000 €). No te retienen nada: lo pagas en la declaración de la renta.</li>
+      <li><b>Inflación</b>: con los precios subiendo casi un 5 % (IPC de octubre de 2026: 4,9 %), un 3 % no gana a la inflación. Pierdes menos que con el dinero parado, pero pierdes.</li>
+      <li><b>Para quién no</b>: para el dinero de emergencias. Solo para dinero que no vas a tocar en todo el plazo.</li>
+    </ul>
+    <div class="aviso">Las Letras son deuda del Estado, no un depósito bancario: quien te devuelve el dinero es el Estado. La garantía de 100.000 € por persona y entidad del Fondo de Garantía de Depósitos es para las cuentas y los depósitos de los bancos.</div>
+  </section>
+</main>
+<footer>
+  Guía educativa de VELTRIX. No es asesoramiento financiero ni una recomendación de compra. Ejemplo con la subasta del 01-12-2026; las rentabilidades pasadas no garantizan las futuras.<br>
+  Fuentes: Tesoro Público (resultados de subastas, calendario, preguntas frecuentes y tributación de las Letras), INE (IPC) y Fondo de Garantía de Depósitos. Consultadas el 20-12-2026.
+</footer>
+<script>
+const PASOS=[
+ ['Ten a mano tu Cl@ve, certificado digital o DNI electrónico','Hacen falta para entrar en el servicio de compraventa de valores de tesoro.es. Solo personas residentes en España.'],
+ ['Entra en tesoro.es y abre tu Cuenta Directa','La primera vez te pedirá tus datos y una cuenta bancaria para cobrar. Si te pide cita en el Banco de España, pídela.'],
+ ['Elige el plazo y la petición no competitiva','3, 6, 9 o 12 meses. «No competitiva» = pagas el precio medio de la subasta, sin poner tú el precio.'],
+ ['Transfiere el dinero antes de la fecha límite','Por cada 1.000 € de Letras transfieres 1.000 €. La petición online se hace hasta 7 días antes de la subasta.'],
+ ['Espera: te devuelven lo que sobra y, al final, los 1.000 €','Al día siguiente de la subasta te devuelven la diferencia. Al vencimiento te ingresan el valor nominal.'],
+];
+const PRECIOS={3:99.369,6:98.559,9:97.791,12:96.931};
+const CLAVE='veltrix-letras';
+let est={};try{est=JSON.parse(localStorage.getItem(CLAVE)||'{}')}catch(e){}
+const guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(est))}catch(e){}};
+const cont=document.getElementById('pasos');
+PASOS.forEach(([t,d],i)=>{
+  const el=document.createElement('label');el.className='paso';
+  el.innerHTML=`<input type="checkbox"><div><b>${i+1}. ${t}</b><span>${d}</span></div>`;
+  const c=el.querySelector('input');c.checked=!!(est.p&&est.p[i]);
+  c.addEventListener('change',()=>{est.p=est.p||{};est.p[i]=c.checked;guarda();pinta();});
+  cont.appendChild(el);
+});
+function pinta(){
+  const cs=[...cont.querySelectorAll('.paso')];let n=0;
+  cs.forEach((el,i)=>{const h=el.querySelector('input').checked;el.classList.toggle('hecho',h);if(h)n++;});
+  document.getElementById('progreso').style.width=(100*n/PASOS.length)+'%';
+  document.getElementById('contador').textContent=`${n} de ${PASOS.length} pasos`;
+}
+pinta();
+// Cuenta atrás hasta el próximo límite
+const LIMITES=[['2027-01-05','Letras a 6 y 12 meses'],['2027-01-12','Letras a 3 y 9 meses']];
+(function(){
+  const hoy=new Date();hoy.setHours(0,0,0,0);
+  const prox=LIMITES.map(([f,n])=>[new Date(f+'T00:00:00'),n]).find(([f])=>f>=hoy);
+  const el=document.getElementById('faltan');
+  if(!prox){el.textContent='Mira las nuevas fechas en el calendario de tesoro.es';return;}
+  const dias=Math.round((prox[0]-hoy)/864e5);
+  el.textContent=dias===0?`Hoy es el último día (${prox[1]})`:`Faltan ${dias} días para el límite (${prox[1]})`;
+})();
+// Calculadora
+const $=id=>document.getElementById(id);
+const eur=x=>x.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+function calcula(){
+  const imp=Math.max(1000,Math.round((+$('importe').value||1000)/1000)*1000);
+  const precio=+$('precio').value||0, irpf=+$('irpf').value;
+  const pagas=imp*precio/100, bruto=imp-pagas;
+  const com=Math.min(Math.max(imp*0.0015,0.9),200);
+  const base=Math.max(bruto-com,0), hac=base*irpf/100, neto=bruto-com-hac;
+  $('res').innerHTML=
+   `<div class="l"><span>Pagas</span><b>${eur(pagas)}</b></div>`+
+   `<div class="l"><span>Recibes al vencimiento</span><b>${eur(imp)}</b></div>`+
+   `<div class="l"><span>Ganancia bruta</span><b>+${eur(bruto)}</b></div>`+
+   `<div class="l menos"><span>Comisión al cobrar</span><b>− ${eur(com)}</b></div>`+
+   `<div class="l menos"><span>Hacienda (${irpf} %)</span><b>− ${eur(hac)}</b></div>`+
+   `<div class="grande"><span>Limpio</span><span>${eur(neto)}</span></div>`;
+  est.c={imp,plazo:$('plazo').value,precio,irpf};guarda();
+}
+$('plazo').addEventListener('change',()=>{$('precio').value=PRECIOS[$('plazo').value];calcula();});
+['importe','precio','irpf'].forEach(id=>$(id).addEventListener('input',calcula));
+if(est.c){$('importe').value=est.c.imp;$('plazo').value=est.c.plazo;$('precio').value=est.c.precio;$('irpf').value=est.c.irpf;}
+calcula();
+</script>
+</body>
+</html>
