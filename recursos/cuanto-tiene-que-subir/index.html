@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto tiene que subir para recuperarte? · VELTRIX</title>
+<meta name="description" content="Calculadora educativa gratuita: pon cuánto ha bajado tu inversión, lo que metiste y lo que te queda, o el día en que entraste en bitcoin, y mira cuánto tendría que subir para volver al punto de partida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#f7f4ee;--carta:#fff;--texto:#1a1033;--suave:#5b5670;--borde:#e4dfd3;--oro:#F5B700;--verde:#15803d;--rojo:#C62828;--marca:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--fondo:#120d1f;--carta:#1d1630;--texto:#f4f1fb;--suave:#b3abc8;--borde:#2f2747;--verde:#22C55E;--rojo:#FF6B6B;--marca:#3a2a10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Nunito Sans',system-ui,sans-serif;font-size:17px;line-height:1.5}
+header{background:linear-gradient(135deg,#241450,#4b1d6e 55%,#c2410c);color:#fff;padding:28px 20px 34px;text-align:center}
+header small{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:2px;opacity:.85;font-size:12px}
+h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:30px;margin:8px 0 6px;line-height:1.15}
+header p{margin:0 auto;max-width:520px;opacity:.92}
+main{max-width:620px;margin:-18px auto 0;padding:0 14px 40px}
+.carta{background:var(--carta);border:1px solid var(--borde);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(26,16,51,.08)}
+h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;margin:0 0 10px}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+button{font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;border-radius:999px;padding:10px 16px;border:2px solid var(--texto);background:transparent;color:var(--texto);cursor:pointer}
+button.prim{background:var(--oro);border-color:var(--oro);color:#1a1033}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.calc label{font-weight:700;font-size:15px;color:var(--suave);display:block;margin-bottom:4px}
+.calc input{width:100%;font:800 19px Montserrat,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--borde);background:var(--fondo);color:var(--texto)}
+.calc .caro input{border-color:var(--rojo)} .calc .barato input{border-color:var(--verde)}
+.res{border-radius:16px;padding:16px;margin-top:6px;background:color-mix(in srgb,var(--rojo) 10%,transparent);border:2px solid var(--rojo)}
+.grande{font-family:Montserrat,sans-serif;font-weight:900;font-size:28px;display:block;margin-bottom:6px;color:var(--rojo)}
+.barras{margin-top:14px}
+.fila{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.fila .b{height:30px;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;font:800 14px Montserrat,sans-serif;color:#fff;white-space:nowrap;min-width:2px}
+.dato{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.dato div{border:2px solid var(--borde);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--suave)}
+.dato b{display:block;font-family:Montserrat,sans-serif;font-weight:900;font-size:19px;color:var(--texto)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--borde);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-family:Montserrat,sans-serif;font-size:13px;color:var(--suave)}
+td.rojo{color:var(--rojo);font-weight:800}
+.caso{background:var(--marca);border-radius:14px;padding:12px 14px;margin-top:10px}
+ol{padding-left:22px;margin:0} ol li{margin-bottom:8px}
+a{color:inherit;font-weight:700}
+.pie{font-size:14px;color:var(--suave)}
+footer{font-size:13px;color:var(--suave);text-align:center;max-width:620px;margin:0 auto;padding:0 16px 30px}
+.calc input[type=range]{padding:0;accent-color:var(--oro)}
+.modo{display:none}.modo.ver{display:grid}
+button[aria-pressed=true]{background:var(--texto);color:var(--fondo)}
+tr.tu td{background:var(--marca);font-weight:800}
+</style>
+</head>
+<body>
+<header>
+  <small>VELTRIX · CALCULADORA GRATIS</small>
+  <h1>¿Cuánto tiene que subir para recuperarte?</h1>
+  <p>Si algo baja un 60 %, no basta con que suba un 60 %. Haz tu cuenta: sirve para bitcoin, acciones, fondos u oro.</p>
+</header>
+<main>
+  <section class="carta">
+    <h2>Tus números</h2>
+    <div class="botones" id="modos">
+      <button type="button" data-m="dinero">Sé lo que me queda</button>
+      <button type="button" data-m="pct">Sé cuánto ha bajado</button>
+      <button type="button" data-m="fecha">Bitcoin: elijo el día</button>
+    </div>
+    <div class="calc modo" data-modo="dinero">
+      <div><label for="metido">Metiste (€)</label><input id="metido" type="number" min="0" step="10" inputmode="decimal"></div>
+      <div class="caro"><label for="queda">Te quedan (€)</label><input id="queda" type="number" min="0" step="10" inputmode="decimal"></div>
+    </div>
+    <div class="calc modo" data-modo="pct">
+      <div><label for="metido2">Metiste (€)</label><input id="metido2" type="number" min="0" step="10" inputmode="decimal"></div>
+      <div class="caro"><label for="bajada">Ha bajado (%)</label><input id="bajada" type="number" min="0" max="99.9" step="1" inputmode="decimal"></div>
+    </div>
+    <div class="calc modo" data-modo="fecha">
+      <div><label for="metido3">Metiste (€)</label><input id="metido3" type="number" min="0" step="10" inputmode="decimal"></div>
+      <div><label for="dia">Día en que entraste</label><input id="dia" type="date" min="2025-01-01" max="2026-12-20"></div>
+      <div><label for="precio">Precio del bitcoin (€)</label><input id="precio" type="number" min="0" step="100" inputmode="decimal"></div>
+      <div><label>&nbsp;</label><span class="pie">Viene puesto el del 20-12-2026. Cámbialo por el de hoy.</span></div>
+    </div>
+    <div class="botones"><button class="prim" id="ejemplo" type="button">Ejemplo del vídeo</button></div>
+    <div class="res" id="res" aria-live="polite"></div>
+    <div class="barras" id="barras"></div>
+  </section>
+
+  <section class="carta">
+    <h2>La tabla que casi nadie se imagina</h2>
+    <table id="tabla" aria-label="Lo que tiene que subir según lo que ha bajado"></table>
+    <p class="pie">Cuanto más baja, más se dispara lo que tiene que subir.</p>
+  </section>
+
+  <section class="carta">
+    <h2>Por qué pasa</h2>
+    <ol>
+      <li>Lo que <b>baja</b> se cuenta sobre lo que tenías: de 100 € a 40 € pierdes 60 de cada 100, un 60 %.</li>
+      <li>Lo que <b>sube</b> se cuenta sobre lo que te queda: para pasar de 40 € a 100 € tienes que ganar 60 sobre 40, un 150 %.</li>
+      <li>La cuenta: <b>(lo que metiste ÷ lo que te queda − 1) × 100</b>.</li>
+    </ol>
+    <div class="caso"><b>Los casos del vídeo</b> (100 € en bitcoin, precios al 20-12-2026 y sin comisiones): el día del récord, 6-10-2025, quedan unos 41 €; el 14-11-2026, unos 74 €; el 5-12-2026, el día de cierre más bajo hasta ahora, unos 109 €. Y 100 € cada mes desde enero de 2025: 2.400 € metidos, unos 1.418 €. Con otra fecha de inicio, el resultado cambia.</div>
+  </section>
+
+  <section class="carta">
+    <h2>Antes de sacar conclusiones</h2>
+    <ol>
+      <li>Es matemática, <b>no una previsión</b>: que tenga que subir un 150 % no quiere decir que vaya a hacerlo, ni cuándo.</li>
+      <li>Las criptomonedas pueden perder <b>todo</b> su valor y no están cubiertas por el Fondo de Garantía de Depósitos.</li>
+      <li>No se cuentan comisiones, impuestos ni la diferencia entre el precio de compra y el de venta.</li>
+    </ol>
+    <p class="pie">Precios de bitcoin en euros: cierre diario (hora UTC) de Binance, BTC/EUR, del 1-1-2025 al 20-12-2026. Más calculadoras gratis en <a href="../../">la biblioteca VELTRIX</a>.</p>
+  </section>
+</main>
+<footer>Herramienta educativa. Cálculo sin comisiones ni impuestos. La rentabilidad no está garantizada y puede ser negativa. No es una recomendación de inversión.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const INICIO='2025-01-01',P=[91180,94300,94967,95164,95402,98458,93817,92230,90044,92560,92291,92344,92067,93701,97185,96882,100996,100847,98668,98276,101927,99655,99856,99958,99936,98074,97794,97211,99446,100563,99049,97528,95524,98356,94475,92967,93062,93584,93603,93630,94627,92448,94188,92400,92998,93130,91746,91340,91536,92498,93569,91991,92272,91743,87584,84274,80218,81452,81316,83070,90592,82235,82196,83971,83395,80131,79656,74343,72535,76000,76902,74749,77233,77597,75935,76952,75629,79623,77597,77738,77527,79477,81023,81028,80949,80770,77998,76411,76137,76278,78887,75684,75329,76504,76135,71295,72534,69489,75429,70706,73399,75167,73863,74649,74118,73747,74710,74196,74647,74441,76005,82267,82752,82666,83401,83365,82686,83282,82828,83164,85394,85823,84982,83379,83777,85405,85827,91828,91456,93026,92454,92587,93088,92626,92763,92749,92472,95178,93993,94662,96722,98909,94499,94938,95919,96110,96109,96026,92878,91730,92362,93173,92468,92622,91723,88720,91612,92663,92747,96489,96402,94428,91164,91914,91373,91496,92446,91032,91391,90890,89755,88706,87818,90918,91404,91923,91492,91437,91616,92399,90926,89573,92255,93158,91804,91979,92726,92255,92930,94786,98415,100010,99780,101544,102631,101390,101968,102542,101437,101378,100816,100389,102220,100905,100712,100145,100388,101574,101816,102096,103068,101389,97872,97212,98650,99363,98579,98647,100615,100109,99633,102210,102185,102764,104799,101628,100428,100517,100374,99678,96961,98112,96850,99145,97893,96796,94875,96062,95532,96387,92819,93207,92617,93272,95584,95840,95020,94495,94128,94899,95243,95320,97368,98458,98840,98528,98344,98099,98437,98475,99333,98569,98634,98264,95585,94848,96552,93525,93825,93830,95910,97511,97205,101051,102784,104018,103993,105025,106222,104157,106040,105172,98631,96832,99339,99714,97494,95153,92536,91456,92119,93283,94956,93406,92696,94774,95485,95994,98449,97916,96927,94844,93630,94888,95272,95835,92472,88374,90381,87718,89268,88404,90654,91670,88934,87715,85707,81336,82262,81036,79387,80225,79272,75030,73908,73604,75483,76649,75550,78018,78762,78429,78386,77934,74350,78520,80103,79096,76834,76740,77694,77912,79679,78665,78836,76979,76941,75155,73563,74769,73411,72903,75222,75449,75648,75300,74130,74396,74008,74178,74566,74621,74020,75246,74355,75486,76786,77372,78212,80152,80202,78202,78115,77833,77780,78200,78179,81882,83270,82328,82350,82095,80596,79551,75320,76596,76132,75696,75369,73004,74317,74135,74475,70646,71010,66583,64928,66717,64058,61887,53375,59844,58765,59508,58913,57910,56466,55807,58009,58926,58006,58120,56965,56385,56921,57722,57696,57163,54841,54419,57560,57207,55812,56784,55934,58850,58842,62465,61091,58690,58000,57287,58947,60262,60813,61221,62128,62451,63703,65132,64072,62193,60398,60950,59595,58707,61083,60728,61685,59646,57681,57707,57430,58259,58963,58785,57979,58160,58440,59951,59665,61557,61004,61443,62246,62358,60625,63263,62899,63371,63808,65553,64396,62904,64394,65007,66796,67001,66101,66300,67197,66023,65151,64849,65064,66751,67119,66959,68308,69090,69330,68194,68073,68480,69849,69385,68598,67695,69509,68050,67252,66688,66028,66130,66654,66761,65066,66067,66134,66411,65167,63986,63111,62945,63285,63147,61304,57390,55191,54964,53032,52924,54985,54715,53486,53295,54922,54949,55740,56668,57188,56510,56021,54894,55363,56022,55171,55978,55055,53713,52554,52715,52663,52249,52696,51301,52707,53829,54681,55198,55615,55946,55551,54508,55296,56175,55900,55901,54705,56893,56433,55745,55876,56666,56608,57124,58332,57912,57185,56383,56586,57356,56046,56084,55737,56174,54507,54483,55023,55154,55567,55864,55775,56151,56184,56133,55365,55060,55020,55003,54459,54508,54304,55662,55876,59338,62464,66992,65075,66479,67696,67216,67797,68903,67180,67587,67051,67626,66784,66754,69876,68632,68791,69207,68053,67477,67315,65938,66576,66667,66277,67691,65531,66397,66546,70319,70630,69886,75552,75285,74148,74185,73824,74175,74212,73406,73746,73776,75421,75139,75337,76882,76481,76039,74363,72839,73753,74052,74680,73282,74204,72885,73263,72534,72470,73079,72984,73880,74778,72474,72433,72162,71387,71580,72592,72830,69261,67297,68556,70205,68535,69039,71606,67716,67992,68021,66843,67085,66006,66674,64613,61949,58289,59268,58981,59024,57423,56463,53693,54889,55781,56130,54527,55039,55157,54717,54276,54835,54696,54918,54286,48794,42061,39891,42902,43644,43556,46316,43562,43548,44179,44148,42544,41120,41220,41730,42856,44109,43338];
+const EJ={modo:'dinero',metido:100,queda:40,bajada:60,dia:'2025-10-06',precio:43338};
+let e=Object.assign({},EJ);
+const eur=n=>n.toLocaleString('es-ES',{maximumFractionDigits:n<1000?2:0})+' €';
+const pct=n=>n.toLocaleString('es-ES',{maximumFractionDigits:Math.abs(n)<100?1:0})+' %';
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isNaN(x)?0:x;};
+// Subida necesaria (en %) para volver de «queda» a «metido».
+function subida(metido,queda){return (metido/queda-1)*100;}
+function precioDia(d){return P[Math.round((Date.parse(d)-Date.parse(INICIO))/864e5)];}
+function calcular(){
+  try{localStorage.setItem('veltrix-recuperar',JSON.stringify(e));}catch(x){}
+  document.querySelectorAll('.modo').forEach(x=>x.classList.toggle('ver',x.dataset.modo===e.modo));
+  document.querySelectorAll('#modos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===e.modo));
+  const m=e.metido;let q=e.queda,extra='';
+  if(e.modo==='pct')q=m*(1-Math.min(100,e.bajada)/100);
+  if(e.modo==='fecha'){const pd=precioDia(e.dia);q=pd?m*e.precio/pd:NaN;if(pd)extra=' Ese día el bitcoin cerró a '+eur(pd)+'.';}
+  const r=$('res');let baja=null;
+  if(!(m>0)||isNaN(q)||q<0){r.style.cssText='';r.innerHTML='Rellena los números de arriba para ver tu cuenta.';$('barras').innerHTML='';}
+  else if(q===0){r.innerHTML='<span class="grande">No se recupera</span>Si te queda 0 €, da igual cuánto suba: cero por lo que sea es cero.';$('barras').innerHTML='';baja=100;}
+  else{
+    const s=subida(m,q),gana=q>=m;baja=gana?null:(1-q/m)*100;
+    r.style.cssText=gana?'background:color-mix(in srgb,var(--verde) 12%,transparent);border-color:var(--verde)':'';
+    r.innerHTML=(gana?'<span class="grande" style="color:var(--verde)">'+(q>m?'Vas ganando un '+pct((q/m-1)*100):'Estás igual')+'</span>Metiste '+eur(m)+' y tienes <b>'+eur(q)+'</b>.'
+      :'<span class="grande">Tiene que subir un '+pct(s)+'</span>Metiste '+eur(m)+' y te quedan <b>'+eur(q)+'</b>: ha bajado un '+pct(baja)+'. Para volver a '+eur(m)+' hay que multiplicar lo que queda por <b>'+(m/q).toLocaleString('es-ES',{maximumFractionDigits:2})+'</b>.')+extra;
+    const max=Math.max(m,q);
+    $('barras').innerHTML=[['Metiste',m,'#8a8496'],['Tienes',q,gana?'var(--verde)':'var(--rojo)']].map(([n,x,c])=>'<div class="fila"><span>'+n+'</span><div class="b" style="width:'+Math.max(18,100*x/max)+'%;background:'+c+'">'+eur(x)+'</div></div>').join('');
+  }
+  const F=[10,20,25,33,50,60,75,90];let cerca=baja==null?null:F.reduce((a,b)=>Math.abs(b-baja)<Math.abs(a-baja)?b:a);
+  $('tabla').innerHTML='<tr><th>Si baja</th><th>100 € son</th><th>Tiene que subir</th></tr>'+F.map(f=>'<tr class="'+(f===cerca?'tu':'')+'"><td>−'+f+' %</td><td>'+(100-f)+' €</td><td class="rojo">+'+pct(subida(100,100-f))+'</td></tr>').join('');
+}
+function poner(){for(const i of ['metido','metido2','metido3'])$(i).value=e.metido;$('queda').value=e.queda;$('bajada').value=e.bajada;$('dia').value=e.dia;$('precio').value=e.precio;calcular();}
+for(const i of ['metido','metido2','metido3'])$(i).addEventListener('input',x=>{e.metido=num(x.target.value);for(const j of ['metido','metido2','metido3'])if(j!==i)$(j).value=x.target.value;calcular();});
+for(const i of ['queda','bajada','precio'])$(i).addEventListener('input',x=>{e[i]=num(x.target.value);calcular();});
+$('dia').addEventListener('input',x=>{e.dia=x.target.value;calcular();});
+document.querySelectorAll('#modos button').forEach(b=>b.onclick=()=>{e.modo=b.dataset.m;calcular();});
+$('ejemplo').onclick=()=>{e=Object.assign({},EJ);poner();};
+try{const g=JSON.parse(localStorage.getItem('veltrix-recuperar'));if(g&&typeof g==='object')e=Object.assign({},EJ,g);}catch(x){}
+poner();
+</script>
+</body>
+</html>
